@@ -1,0 +1,36 @@
+import type { ReactNode } from "react";
+import { Icon } from "../atoms/Icon";
+import { IconButton } from "../atoms/IconButton";
+import { NavItem, type NavEntry } from "../molecules/NavItem";
+import { cn } from "../lib/cn";
+
+interface Props {
+  title: string;
+  icon: ReactNode;
+  items: NavEntry[];
+  collapsed: boolean;
+  onToggle: () => void;
+  footer?: ReactNode;
+  expandLabel?: string;
+  collapseLabel?: string;
+}
+
+export function SideNav({ title, icon, items, collapsed, onToggle, footer, expandLabel = "Развернуть меню", collapseLabel = "Свернуть меню" }: Props) {
+  return (
+    <nav aria-label={title} className={cn("flex shrink-0 flex-col gap-0.5 overflow-y-auto pb-2 max-sm:w-12", collapsed ? "w-12" : "w-52")}>
+      <div className="flex h-11 shrink-0 items-center gap-2 pr-2 pl-4">
+        {!collapsed && (
+          <div className="flex min-w-0 flex-1 items-center gap-2 max-sm:hidden">
+            {icon}
+            <span className="truncate text-[0.9375rem]">{title}</span>
+          </div>
+        )}
+        <IconButton icon={<Icon name={collapsed ? "panelOpen" : "panelClose"} />} label={collapsed ? expandLabel : collapseLabel} onClick={onToggle} className="max-sm:hidden" />
+      </div>
+      {items.map((item) => (
+        <NavItem key={item.href} {...item} collapsed={collapsed} />
+      ))}
+      {!collapsed && footer && <div className="text-muted mt-auto px-4 text-xs max-sm:hidden">{footer}</div>}
+    </nav>
+  );
+}

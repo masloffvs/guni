@@ -1,0 +1,65 @@
+import { Fragment, type ReactNode } from "react";
+import { Icon } from "../atoms/Icon";
+import { Popover } from "../atoms/Popover";
+import { cn } from "../lib/cn";
+import { rove } from "../lib/rove";
+import { MenuItem } from "./MenuItem";
+
+export interface SelectOption {
+  value: string;
+  label: string;
+  /** Нарисовать разделитель перед пунктом */
+  divider?: boolean;
+}
+
+interface Props {
+  label: string;
+  options: SelectOption[];
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  icon?: ReactNode;
+  className?: string;
+}
+
+export function Select({ label, options, value, onChange, placeholder = label, icon, className }: Props) {
+  const current = options.find((o) => o.value === value);
+  return (
+    <Popover
+      onOpen={(panel) => (panel.querySelector<HTMLElement>('[aria-selected="true"]') ?? panel.querySelector<HTMLElement>('[role="option"]'))?.focus()}
+      trigger={(props) => (
+        <button
+          type="button"
+          aria-label={`${label}: ${current?.label ?? placeholder}`}
+          aria-haspopup="listbox"
+          className={cn("border-outline hover:bg-hover text-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border pr-2 pl-3.5 font-medium whitespace-nowrap", className)}
+          {...props}
+        >
+          {icon}
+          <span className="max-w-48 truncate">{current?.label ?? placeholder}</span>
+          <Icon name="dropdown" />
+        </button>
+      )}
+    >
+      {(close) => (
+        <div role="listbox" aria-label={label} onKeyDown={(e) => rove(e, '[role="option"]')} className="py-1.5">
+          {options.map((o) => (
+            <Fragment key={o.value}>
+              {o.divider && <hr className="border-outline my-1.5" />}
+              <MenuItem
+                role="option"
+                checked={o.value === value}
+                onClick={() => {
+                  close();
+                  onChange(o.value);
+                }}
+              >
+                {o.label}
+              </MenuItem>
+            </Fragment>
+          ))}
+        </div>
+      )}
+    </Popover>
+  );
+}

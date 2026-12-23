@@ -1,0 +1,38 @@
+/* Единственное место с цветами, радиусами и шрифтом. Компоненты берут только токены. */
+@theme {
+  --font-sans: "Google Sans Variable", Roboto, "Segoe UI", system-ui, sans-serif;
+
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.25rem;
+
+  --color-frame: #f0f4fd;
+  --color-surface: #ffffff;
+  --color-field: #dfe5f5;
+  --color-subtle: #f6f8fd;
+  --color-tag: #5b7590;
+  --color-action: #5566bd;
+  --color-action-hover: #47569f;
+
+  --shadow-popup: 0 1px 3px rgb(31 40 82 / 0.18), 0 4px 12px 2px rgb(31 40 82 / 0.12);
+  --color-header: #e9eef9;
+  --color-hover: #e8edfa;
+  --color-line: #d3d9ea;
+  --color-outline: #bcc5df;
+
+  --color-ink: #1f2852;
+  --color-muted: #55597a;
+
+  --color-primary: #3b53a8;
+  --color-primary-hover: #2e4390;
+  --color-primary-soft: #dfeafc;
+
+  --color-success: #137333;
+  --color-success-soft: #e6f4ea;
+  --color-warning: #8a4f00;
+  --color-warning-soft: #fef3d8;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fce8e6;
+
+  --color-scroll: #c3c9da;
+  --color-scroll-hover: #9aa2bb;
+}
