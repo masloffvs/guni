@@ -12,6 +12,9 @@ cd my-app
 bun run up
 ```
 
+Без установки генератора: скачай [готовый архив](https://github.com/masloffvs/guni/releases/latest/download/guni-starter.zip),
+распакуй, скопируй `.env.example` в `.env`, поменяй в нём пароль и запусти `docker compose up -d --build`.
+
 Откроется на http://localhost:3000. Нужны Bun и запущенный Docker. Папка должна быть пустой, вместо имени можно указать `.`.
 
 Встроенный `bun init` сторонние шаблоны не принимает, а `bun create masloffvs/guni` скопирует саму библиотеку.
@@ -95,10 +98,13 @@ export const App = () => (
 
 ## Разработка
 
-`bun install`, `bun run typecheck`. Новая иконка: впиши имя в `scripts/icons.ts` и запусти `bun run icons`.
+`bun install`, `bun run lint`, `bun run typecheck`. Новая иконка: впиши имя в `scripts/icons.ts` и запусти `bun run icons`.
 
 `Metric` обёрнут в `block()` из `million/react`. Million 3.x давно не обновлялся и не знает типов React 19:
 если после обновления React что-то сломается, убери обёртку в `src/molecules/Metric.tsx`.
+
+GitHub Actions на каждый пуш и PR запускает линтер, проверяет типы и поднимает стартер в Docker.
+После пуша в `main` проверенный архив `guni-starter.zip` выходит новым релизом.
 
 ## Лицензии
 

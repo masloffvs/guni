@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.5.0 }
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+
+  starter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.5.0 }
+
+      - name: Создать проект генератором
+        run: bun bin/create.ts "$RUNNER_TEMP/guni-starter"
+
+      - name: Проверить типы
+        working-directory: ${{ runner.temp }}/guni-starter
+        run: bun run typecheck
+
+      # .env не кладём: пароль в нём сгенерирован и стал бы общим для всех
+      - name: Собрать архив
+        working-directory: ${{ runner.temp }}
+        run: |
+          find guni-starter -name node_modules -prune -exec rm -rf {} +
+          rm guni-starter/.env
+          zip -qr guni-starter.zip guni-starter
+          unzip -l guni-starter.zip
+
+      # Проверяем ровно то, что скачает пользователь
+      - name: Поднять архив в Docker
+        run: |
+          mkdir "$RUNNER_TEMP/smoke" && cd "$RUNNER_TEMP/smoke"
+          unzip -q ../guni-starter.zip && cd guni-starter
+          cp .env.example .env
+          docker compose up -d --build --wait || { docker compose logs; exit 1; }
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 -o /dev/null http://127.0.0.1:3000/
+          curl -fsS http://127.0.0.1:3000/api/health
+          curl -fsS --json '{"title":"smoke"}' http://127.0.0.1:3000/api/tasks
+          curl -fsS http://127.0.0.1:3000/api/tasks | grep -q smoke
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: guni-starter
+          path: ${{ runner.temp }}/guni-starter.zip
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push'
+    needs: [check, starter]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: guni-starter }
+      - name: Выпустить релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "starter-${{ github.run_number }}" guni-starter.zip \
+            --target "$GITHUB_SHA" --latest --generate-notes \
+            --title "Стартер #${{ github.run_number }}" \
+            --notes 'Скачай `guni-starter.zip`, распакуй, скопируй `.env.example` в `.env`, поменяй пароль и запусти `docker compose up -d --build`. Откроется на http://localhost:3000.'
