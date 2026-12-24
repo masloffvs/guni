@@ -18,7 +18,7 @@ export function Checkbox({ indeterminate = false, className, ...props }: Props) 
         className="peer border-muted checked:border-action checked:bg-action indeterminate:border-action indeterminate:bg-action col-start-1 row-start-1 size-4 cursor-pointer appearance-none rounded-[3px] border-2 disabled:cursor-default disabled:opacity-45"
         {...props}
       />
-      <Icon name="check" className="pointer-events-none col-start-1 row-start-1 hidden size-3.5 text-white peer-checked:block peer-indeterminate:hidden" />
+      <Icon name="check" className="pointer-events-none col-start-1 row-start-1 size-3.5 text-white opacity-0 peer-checked:opacity-100 peer-indeterminate:opacity-0" />
       <span aria-hidden="true" className="pointer-events-none col-start-1 row-start-1 hidden h-0.5 w-2 bg-white peer-indeterminate:block" />
     </span>
   );
