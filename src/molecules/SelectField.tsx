@@ -5,6 +5,7 @@ import { cn } from "../lib/cn";
 import { rove } from "../lib/rove";
 import { MenuItem } from "./MenuItem";
 import type { SelectOption } from "./Select";
+import { useMessages } from "../i18n";
 
 interface Props {
   label: string;
@@ -18,6 +19,7 @@ interface Props {
 
 /** Dropdown styled as a form field: full width, label on the border. */
 export function SelectField({ label, options, value, onChange, help, disabled, className }: Props) {
+  const t = useMessages();
   const current = options.find((o) => o.value === value);
   return (
     <div className={cn("relative flex", className)}>
@@ -27,7 +29,7 @@ export function SelectField({ label, options, value, onChange, help, disabled, c
           <button
             type="button"
             disabled={disabled}
-            aria-label={`${label}: ${current?.label ?? "not selected"}`}
+            aria-label={`${label}: ${current?.label ?? t.notSelected}`}
             aria-haspopup="listbox"
             className={cn(
               "border-outline relative flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 text-left disabled:opacity-45",

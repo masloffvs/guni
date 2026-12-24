@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "../atoms/Button";
 import { TextField } from "./TextField";
+import { useMessages } from "../i18n";
 
 interface Props {
   label: string;
@@ -15,6 +16,7 @@ interface Props {
 
 /** Inline editing: the Save button lives inside the field, the page does not change. */
 export function InlineField({ label, value, onSave, maxLength, type, validate }: Props) {
+  const t = useMessages();
   const [draft, setDraft] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const error = draft === null ? undefined : validate?.(draft);
@@ -38,7 +40,7 @@ export function InlineField({ label, value, onSave, maxLength, type, validate }:
         onKeyDown={(e) => e.key === "Escape" && setDraft(null)}
         trailing={
           <Button type="submit" variant="text" className="-mr-2" disabled={pending || draft === null || draft === value || Boolean(error)}>
-            Save
+            {t.save}
           </Button>
         }
       />

@@ -1,6 +1,7 @@
 import type { FormEvent, ReactNode } from "react";
 import { Button } from "../atoms/Button";
 import { PageHeader } from "../organisms/PageHeader";
+import { useMessages } from "../i18n";
 
 interface Props {
   title: string;
@@ -16,6 +17,7 @@ interface Props {
 
 /** Create page: back link and title, description, a column of fields, one primary button at the bottom left. */
 export function FormPage({ title, back, description, children, submitLabel, onSubmit, disabled, pending, error }: Props) {
+  const t = useMessages();
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!disabled && !pending) onSubmit();
@@ -28,7 +30,7 @@ export function FormPage({ title, back, description, children, submitLabel, onSu
         {children}
         {error}
         <Button type="submit" variant="filled" disabled={disabled || pending} className="mt-4 self-start">
-          {pending ? "Please wait…" : submitLabel}
+          {pending ? t.pleaseWait : submitLabel}
         </Button>
       </form>
     </>

@@ -1,6 +1,7 @@
 import { Button } from "../atoms/Button";
 import { Accordion } from "../molecules/Accordion";
 import { CheckboxField } from "../molecules/CheckboxField";
+import { useMessages } from "../i18n";
 
 export interface FilterGroup {
   id: string;
@@ -18,18 +19,19 @@ interface Props {
   clearLabel?: string;
 }
 
-export function FilterPanel({ groups, value, onChange, title = "Filters", clearLabel = "Clear" }: Props) {
+export function FilterPanel({ groups, value, onChange, title, clearLabel }: Props) {
+  const t = useMessages();
   const toggle = (group: string, option: string, on: boolean) => {
     const rest = (value[group] ?? []).filter((o) => o !== option);
     onChange({ ...value, [group]: on ? [...rest, option] : rest });
   };
 
   return (
-    <aside aria-label={title} className="border-line w-60 shrink-0 border-r">
+    <aside aria-label={title ?? t.filters} className="border-line w-60 shrink-0 border-r">
       <div className="flex h-11 items-center justify-between px-4">
-        <span className="text-[0.9375rem] font-medium">{title}</span>
+        <span className="text-[0.9375rem] font-medium">{title ?? t.filters}</span>
         <Button onClick={() => onChange({})} disabled={!Object.values(value).some((v) => v.length)}>
-          {clearLabel}
+          {clearLabel ?? t.clear}
         </Button>
       </div>
       <div className="flex flex-col gap-1">

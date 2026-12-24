@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { cn } from "../lib/cn";
+import { useMessages } from "../i18n";
 
 export interface Series {
   key: string;
@@ -36,8 +37,9 @@ export function niceMax(value: number, bytes = false) {
 
 /** Bars over time with stacked series. Exact numbers are shown on hover and in a hidden table. */
 export function TimeBars({
-  title, series, points, format = String, bytes, formatTime, emptyText = "No data for this period", totalLabel = "Total", timeLabel = "Time",
+  title, series, points, format = String, bytes, formatTime, emptyText, totalLabel, timeLabel,
 }: Props) {
+  const t = useMessages();
   const [hover, setHover] = useState<number | null>(null);
   const titleId = useId();
   const sum = (p: TimePoint) => series.reduce((n, s) => n + (p.values[s.key] ?? 0), 0);
@@ -50,10 +52,10 @@ export function TimeBars({
     <figure aria-labelledby={titleId} className="border-outline flex min-w-0 flex-col gap-2 rounded-2xl border px-4 py-3">
       <figcaption className="flex flex-wrap items-baseline gap-x-3">
         <span id={titleId} className="text-[0.9375rem]">{title}</span>
-        <span className="text-muted ml-auto text-xs tabular-nums">{active ? `${formatTime(active.time)}: ${format(sum(active))}` : `${totalLabel}: ${format(total)}`}</span>
+        <span className="text-muted ml-auto text-xs tabular-nums">{active ? `${formatTime(active.time)}: ${format(sum(active))}` : `${totalLabel ?? t.total}: ${format(total)}`}</span>
       </figcaption>
       {total === 0 ? (
-        <div className="text-muted grid h-40 place-items-center">{emptyText}</div>
+        <div className="text-muted grid h-40 place-items-center">{emptyText ?? t.noData}</div>
       ) : (
         <>
           {series.length > 1 && (
@@ -96,7 +98,7 @@ export function TimeBars({
           </div>
           <table className="sr-only">
             <caption>{title}</caption>
-            <thead><tr><th>{timeLabel}</th>{series.map((s) => <th key={s.key}>{s.label}</th>)}</tr></thead>
+            <thead><tr><th>{timeLabel ?? t.time}</th>{series.map((s) => <th key={s.key}>{s.label}</th>)}</tr></thead>
             <tbody>
               {points.filter((p) => sum(p) > 0).map((p) => (
                 <tr key={p.time}><th>{formatTime(p.time)}</th>{series.map((s) => <td key={s.key}>{format(p.values[s.key] ?? 0)}</td>)}</tr>

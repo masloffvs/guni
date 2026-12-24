@@ -3,6 +3,7 @@ import { Icon } from "../atoms/Icon";
 import { IconButton } from "../atoms/IconButton";
 import { NavItem, type NavEntry } from "../molecules/NavItem";
 import { cn } from "../lib/cn";
+import { useMessages } from "../i18n";
 
 interface Props {
   title: string;
@@ -15,7 +16,8 @@ interface Props {
   collapseLabel?: string;
 }
 
-export function SideNav({ title, icon, items, collapsed, onToggle, footer, expandLabel = "Expand menu", collapseLabel = "Collapse menu" }: Props) {
+export function SideNav({ title, icon, items, collapsed, onToggle, footer, expandLabel, collapseLabel }: Props) {
+  const t = useMessages();
   return (
     <nav aria-label={title} className={cn("flex shrink-0 flex-col gap-0.5 overflow-y-auto pb-2 max-sm:w-12", collapsed ? "w-12" : "w-52")}>
       <div className="flex h-11 shrink-0 items-center gap-2 pr-2 pl-4">
@@ -25,7 +27,7 @@ export function SideNav({ title, icon, items, collapsed, onToggle, footer, expan
             <span className="truncate text-[0.9375rem]">{title}</span>
           </div>
         )}
-        <IconButton icon={<Icon name={collapsed ? "panelOpen" : "panelClose"} />} label={collapsed ? expandLabel : collapseLabel} onClick={onToggle} className="max-sm:hidden" />
+        <IconButton icon={<Icon name={collapsed ? "panelOpen" : "panelClose"} />} label={collapsed ? (expandLabel ?? t.expandMenu) : (collapseLabel ?? t.collapseMenu)} onClick={onToggle} className="max-sm:hidden" />
       </div>
       {items.map((item) => (
         <NavItem key={item.href} {...item} collapsed={collapsed} />

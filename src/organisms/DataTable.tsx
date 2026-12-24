@@ -4,6 +4,7 @@ import { Pagination } from "../molecules/Pagination";
 import { SortHeader } from "../molecules/SortHeader";
 import { cn } from "../lib/cn";
 import { useTableSort, type SortOrder } from "./useTableSort";
+import { useLocale, useMessages } from "../i18n";
 
 export interface Column<T> {
   header: string;
@@ -17,6 +18,7 @@ interface Props<T> {
   columns: Column<T>[];
   rows: T[];
   rowKey: (row: T) => string;
+  /** Sort order language, the I18nProvider locale by default */
   locale?: string;
   initialSort?: SortOrder;
   /** Together with onSelectedChange enables the checkbox column. Values are keys from rowKey. */
@@ -35,16 +37,18 @@ export function DataTable<T>({
   columns,
   rows,
   rowKey,
-  locale = "en",
+  locale,
   initialSort,
   selected,
   onSelectedChange,
   pageSize,
-  emptyText = "No rows to display",
-  selectAllLabel = "Select all rows",
-  selectRowLabel = "Select row",
+  emptyText,
+  selectAllLabel,
+  selectRowLabel,
 }: Props<T>) {
-  const { order, sorted, toggle } = useTableSort(columns, rows, locale, initialSort);
+  const t = useMessages();
+  const current = useLocale();
+  const { order, sorted, toggle } = useTableSort(columns, rows, locale ?? current, initialSort);
   const [wanted, setPage] = useState(0);
   const page = pageSize ? Math.min(wanted, Math.max(0, Math.ceil(rows.length / pageSize) - 1)) : 0;
   const visible = pageSize ? sorted.slice(page * pageSize, (page + 1) * pageSize) : sorted;
@@ -70,7 +74,7 @@ export function DataTable<T>({
               {selectable && (
                 <th scope="col" className={cn(head, "w-10")}>
                   <Checkbox
-                    aria-label={selectAllLabel}
+                    aria-label={selectAllLabel ?? t.selectAllRows}
                     checked={rows.length > 0 && picked === rows.length}
                     indeterminate={picked > 0 && picked < rows.length}
                     onChange={(e) => mark(rows.map(rowKey), e.target.checked)}
@@ -101,7 +105,7 @@ export function DataTable<T>({
                 <tr key={key} aria-selected={selectable ? on : undefined} className={cn("border-line border-b", on ? "bg-primary-soft" : "hover:bg-frame")}>
                   {selectable && (
                     <td className={body}>
-                      <Checkbox aria-label={`${selectRowLabel} ${key}`} checked={on} onChange={(e) => mark([key], e.target.checked)} className="align-middle" />
+                      <Checkbox aria-label={`${selectRowLabel ?? t.selectRow} ${key}`} checked={on} onChange={(e) => mark([key], e.target.checked)} className="align-middle" />
                     </td>
                   )}
                   {columns.map((c) => (
@@ -115,7 +119,7 @@ export function DataTable<T>({
             {!visible.length && (
               <tr className="border-line border-b">
                 <td colSpan={columns.length + (selectable ? 1 : 0)} className={cn(body, "text-muted")}>
-                  {emptyText}
+                  {emptyText ?? t.noRows}
                 </td>
               </tr>
             )}

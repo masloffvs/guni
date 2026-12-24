@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import { useMessages } from "../i18n";
 
 export interface Rank {
   key: string;
@@ -9,7 +10,8 @@ export interface Rank {
 }
 
 /** Ranked list with bars. Values are labelled, so one color is enough. */
-export function RankBars({ title, rows, max, emptyText = "Nothing here yet" }: { title: string; rows: Rank[]; max?: number; emptyText?: string }) {
+export function RankBars({ title, rows, max, emptyText }: { title: string; rows: Rank[]; max?: number; emptyText?: string }) {
+  const t = useMessages();
   const titleId = useId();
   const top = max ?? Math.max(1e-9, ...rows.map((r) => r.value));
   return (
@@ -29,7 +31,7 @@ export function RankBars({ title, rows, max, emptyText = "Nothing here yet" }: {
             </li>
           ))}
         </ul>
-      ) : <p className="text-muted">{emptyText}</p>}
+      ) : <p className="text-muted">{emptyText ?? t.nothingYet}</p>}
     </section>
   );
 }

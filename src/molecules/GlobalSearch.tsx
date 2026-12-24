@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type FormEvent } from "react";
 import { Icon } from "../atoms";
+import { useMessages } from "../i18n";
 
 interface Props {
   options: string[];
@@ -10,7 +11,8 @@ interface Props {
 }
 
 /** Search in the top bar: "/" focuses it, Enter opens the first match. */
-export function GlobalSearch({ options, onSelect, label = "Search", placeholder = "Search (/)", submitLabel = "Search" }: Props) {
+export function GlobalSearch({ options, onSelect, label, placeholder, submitLabel }: Props) {
+  const t = useMessages();
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
 
@@ -39,13 +41,13 @@ export function GlobalSearch({ options, onSelect, label = "Search", placeholder 
       <input
         ref={input}
         list={listId}
-        aria-label={label}
-        placeholder={placeholder}
+        aria-label={label ?? t.search}
+        placeholder={placeholder ?? t.searchPlaceholder}
         className="placeholder:text-muted h-full min-w-0 flex-1 bg-transparent outline-none"
       />
       <button type="submit" className="hover:bg-hover flex h-full cursor-pointer items-center gap-1.5 rounded-r-lg px-3 font-medium">
         <Icon name="search" className="size-5" />
-        <span className="max-sm:sr-only">{submitLabel}</span>
+        <span className="max-sm:sr-only">{submitLabel ?? t.submitSearch}</span>
       </button>
       <datalist id={listId}>
         {options.map((o) => (

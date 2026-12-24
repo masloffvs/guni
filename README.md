@@ -88,6 +88,21 @@ Do not write your own buttons, fields, tables or modals if the library already h
 For a one-off task a single phrase is enough: "Build the interface with console-ui, read
 `node_modules/console-ui/AGENTS.md` first".
 
+## Languages
+
+Built-in labels are available in English (default) and Russian:
+
+```tsx
+import { I18nProvider } from "console-ui";
+
+<I18nProvider locale="ru">
+  <App />
+</I18nProvider>;
+```
+
+`messages` overrides individual labels: `<I18nProvider messages={{ save: "Apply" }}>`. Component props such as `label` win over both.
+`useLocale()` returns the current language, `locales` lists the available ones. The dictionaries are in `src/i18n`.
+
 ## Theme
 
 Colors and text sizes are in `src/styles/tokens.css`. Override what you need after the import:

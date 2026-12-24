@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Icon } from "../atoms/Icon";
 import { Spinner } from "../atoms/Spinner";
 import { cn } from "../lib/cn";
+import { useMessages } from "../i18n";
 
 export interface ProblemStep {
   label: string;
@@ -19,10 +20,10 @@ interface Props {
   actions?: ReactNode;
 }
 
-const spoken = { ok: "Passed: ", fail: "Failed: ", wait: "Not checked: " };
-
 /** Screen for a section that cannot work: what happened, at which step, and buttons to fix it. */
 export function ProblemScreen({ title, children, steps, busy, actions }: Props) {
+  const t = useMessages();
+  const spoken = { ok: t.stepPassed, fail: t.stepFailed, wait: t.stepWaiting };
   return (
     <section className="flex flex-1 flex-col items-center justify-center px-6 py-8 text-center">
       <span className="bg-danger-soft text-danger grid size-20 place-items-center rounded-full">
@@ -42,7 +43,7 @@ export function ProblemScreen({ title, children, steps, busy, actions }: Props) 
                 {step.state === "wait" && <span className="bg-outline size-1.5 rounded-full" />}
               </span>
               <div className={cn("min-w-0", step.state === "wait" && "text-muted")}>
-                <span className="sr-only">{spoken[step.state]}</span>
+                <span className="sr-only">{spoken[step.state]}: </span>
                 {step.label}
                 {step.state === "fail" && step.hint && <div className="text-muted mt-0.5 break-words">{step.hint}</div>}
               </div>
@@ -54,7 +55,7 @@ export function ProblemScreen({ title, children, steps, busy, actions }: Props) 
       <div className="text-muted mt-3 flex h-6 items-center gap-2">
         {busy && (
           <>
-            <Spinner label="Checking" /> Checking…
+            <Spinner label={t.checking} /> {t.checking}…
           </>
         )}
       </div>

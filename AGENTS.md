@@ -11,7 +11,8 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 3. Density: base text is `text-ui` (13px), buttons are `h-8`, table rows are 30px. Do not increase the spacing.
 4. Icons: `<Icon name="..." />` from the set (`src/atoms/icons.ts`) or `<Icon svg={...} />` from Material Symbols.
    Do not draw your own SVGs. Pass only trusted strings to `svg`: they are inserted as HTML.
-5. Default labels are in English; most can be changed with props.
+5. Built-in labels are in English and Russian. The language is set by `<I18nProvider locale="ru">` around the app, English by default.
+   Do not pass a translated label just because of the language; use props and `messages` only to change the wording.
 6. Routing, requests and data state belong to the app: components receive values and callbacks.
 
 ## Components
@@ -33,6 +34,7 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 | Ranking, shares | `RankBars` (`rows`: `key`, `label`, `value`, `text`; `max`, for example 1 for shares) |
 | Statuses and labels | `Badge` (`tone`) + `StatusDot`, `Tag`, `Chip` |
 | Messages and states | `Alert`, `Spinner`, `EmptyState` (+ `EmptyArt`), `ProblemScreen` (section is broken: steps and fix buttons), `Help` |
+| Language | `I18nProvider` (`locale`, `messages`), `useLocale`, `useMessages`, `locales` (options for a `Select`) |
 | Low level | `Popover`, `cn` (class joining), `rove` (arrow keys in lists) |
 | Clickable snapshot of a remote page | `RemoteScreen` |
 
