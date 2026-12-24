@@ -101,7 +101,25 @@ import { I18nProvider } from "console-ui";
 ```
 
 `messages` overrides individual labels: `<I18nProvider messages={{ save: "Apply" }}>`. Component props such as `label` win over both.
-`useLocale()` returns the current language, `locales` lists the available ones. The dictionaries are in `src/i18n`.
+`useLocale()` returns the current language, `locales` lists the built-in ones. The dictionaries are in `src/i18n/locales`.
+
+For your own texts use `createI18n`: it keeps the built-in translations, remembers the chosen language in the browser
+and sets `<html lang>`. The first language is the default:
+
+```tsx
+import { createI18n } from "console-ui";
+
+const en = { hello: "Hello" };
+const ru: typeof en = { hello: "Привет" };
+
+export const { Provider, useLanguage, useTexts } = createI18n({
+  en: { label: "English", texts: en },
+  ru: { label: "Русский", texts: ru, ui: { save: "Применить" } }, // ui overrides built-in labels
+});
+```
+
+Wrap the app in `Provider`, read texts with `useTexts()`, switch with `useLanguage()`. Other languages work too:
+translate the built-in labels in `ui`, anything missing stays in English. The starter has this set up in `apps/web/src/i18n`.
 
 ## Theme
 

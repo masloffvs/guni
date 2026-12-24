@@ -34,7 +34,7 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 | Ranking, shares | `RankBars` (`rows`: `key`, `label`, `value`, `text`; `max`, for example 1 for shares) |
 | Statuses and labels | `Badge` (`tone`) + `StatusDot`, `Tag`, `Chip` |
 | Messages and states | `Alert`, `Spinner`, `EmptyState` (+ `EmptyArt`), `ProblemScreen` (section is broken: steps and fix buttons), `Help` |
-| Language | `I18nProvider` (`locale`, `messages`), `useLocale`, `useMessages`, `locales` (options for a `Select`) |
+| Languages | App with its own texts: `createI18n` (returns `Provider`, `useLanguage`, `useTexts`). Built-in labels only: `I18nProvider` (`locale`, `messages`), `useLocale`, `useMessages`, `locales` |
 | Low level | `Popover`, `cn` (class joining), `rove` (arrow keys in lists) |
 | Clickable snapshot of a remote page | `RemoteScreen` |
 

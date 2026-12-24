@@ -1,11 +1,11 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
-import { en, type Messages } from "./en";
-import { ru } from "./ru";
+import { en, type Messages } from "./locales/en";
+import { ru } from "./locales/ru";
 
-const dictionaries = { en, ru };
+const builtIn: Record<string, Messages> = { en, ru };
 
-export type Locale = keyof typeof dictionaries;
-export type { Messages };
+/** `en` and `ru` are built in. Any other code works too: labels missing from `messages` stay in English. */
+export type Locale = "en" | "ru" | (string & {});
 
 export const locales: { value: Locale; label: string }[] = [
   { value: "en", label: "English" },
@@ -23,7 +23,7 @@ interface Props {
 
 /** Sets the language of the built-in labels. Without it components are in English. */
 export function I18nProvider({ locale = "en", messages, children }: Props) {
-  const value = useMemo(() => ({ locale, messages: { ...dictionaries[locale], ...messages } }), [locale, messages]);
+  const value = useMemo(() => ({ locale, messages: { ...(builtIn[locale] ?? en), ...messages } }), [locale, messages]);
   return <I18n value={value}>{children}</I18n>;
 }
 
