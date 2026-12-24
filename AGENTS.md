@@ -7,19 +7,21 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 
 1. Look for a ready component below first. Write your own only if there is none, in your project, not in `node_modules`.
 2. Colors come from tokens only: `bg-frame bg-surface bg-subtle bg-header bg-hover`, `text-ink text-muted text-primary`,
-   `border-line border-outline`, `bg-{primary,success,warning,danger}-soft`. No hex values or Tailwind palette.
+   `border-line border-outline`, `bg-{primary,success,warning,danger}-soft`. No hex values, Tailwind palette or `dark:` variants:
+   tokens switch to the dark theme themselves.
 3. Density: base text is `text-ui` (13px), buttons are `h-8`, table rows are 30px. Do not increase the spacing.
 4. Icons: `<Icon name="..." />` from the set (`src/atoms/icons.ts`) or `<Icon svg={...} />` from Material Symbols.
    Do not draw your own SVGs. Pass only trusted strings to `svg`: they are inserted as HTML.
 5. Built-in labels are in English and Russian. The language is set by `<I18nProvider locale="ru">` around the app, English by default.
    Do not pass a translated label just because of the language; use props and `messages` only to change the wording.
-6. Routing, requests and data state belong to the app: components receive values and callbacks.
+6. The router, requests and data state belong to the app: components receive values and callbacks. Inside `AppShell` a plain
+   `<a href>` opens through the router; add `rel="external"` to links to files or the API.
 
 ## Components
 
 | Need | Use |
 | --- | --- |
-| App shell | `ConsoleLayout` + `TopBar` (`GlobalSearch`) + `SideNav` |
+| App shell | `AppShell` (`name`, `nav`, `path`, `navigate`): top bar, menu, theme and links with any router. Only for a non-standard frame: `ConsoleLayout` + `TopBar` (`GlobalSearch`) + `SideNav` |
 | Page title, back link, buttons on the right | `PageHeader` |
 | Buttons | `Button` (`variant`: filled, outline, text), `IconButton` (`label` is required), `SplitButton`, `ButtonGroup`, `RefreshButton`, `TextLink` |
 | Fields | `TextField` (`label`, `help`, `error`, `tall`), `SelectField`, `Select`, `SearchField`, `FilterBar`, `CheckboxField`, `SwitchField`, `Checkbox`, `Switch` |
@@ -34,6 +36,7 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 | Ranking, shares | `RankBars` (`rows`: `key`, `label`, `value`, `text`; `max`, for example 1 for shares) |
 | Statuses and labels | `Badge` (`tone`) + `StatusDot`, `Tag`, `Chip` |
 | Messages and states | `Alert`, `Spinner`, `EmptyState` (+ `EmptyArt`), `ProblemScreen` (section is broken: steps and fix buttons), `Help` |
+| Theme | `ThemeSwitch` (already in `AppShell`), `useTheme` (`theme`, `setTheme`), `themes` |
 | Languages | App with its own texts: `createI18n` (returns `Provider`, `useLanguage`, `useTexts`). Built-in labels only: `I18nProvider` (`locale`, `messages`), `useLocale`, `useMessages`, `locales` |
 | Low level | `Popover`, `cn` (class joining), `rove` (arrow keys in lists) |
 | Clickable snapshot of a remote page | `RemoteScreen` |

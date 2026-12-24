@@ -23,7 +23,7 @@ for any package; use `bun add -g` in that case.
 
 | What's inside | Stack |
 | --- | --- |
-| `apps/web` | React 19, Million, Tailwind 4, console-ui |
+| `apps/web` | React 19, TanStack Router, Million, Tailwind 4, console-ui |
 | `apps/server` | Elysia, Drizzle, migrations on startup |
 | `gateway` | OpenResty: single entry point, `/api/*` goes to the server, the rest to the web app |
 | `compose.yaml` | separate `gateway`, `web`, `server` and `postgres` containers |
@@ -127,9 +127,34 @@ Colors and text sizes are in `src/styles/tokens.css`. Override what you need aft
 
 ```css
 @theme {
-  --color-primary: #0b57d0;
+  --color-primary: light-dark(#0b57d0, #a8c7fa); /* light theme, dark theme */
 }
 ```
+
+The theme is light by default. `ThemeSwitch` offers light, dark and system and saves the choice; `useTheme()` does the same
+from code. To avoid a flash on load, set `data-theme` (`light`, `dark` or `system`) on `<html>` before the first paint,
+as the starter does in `apps/web/src/index.html`.
+
+## App shell
+
+`AppShell` is a ready-made frame: top bar with the project name, side menu, theme switch and navigation.
+It works with any router, for example TanStack Router:
+
+```tsx
+<AppShell
+  name="My project"
+  nav={[
+    { href: "/", label: "Tasks", icon: "table" },
+    { href: "/settings", label: "Settings", icon: "settings" },
+  ]}
+  path={pathname}
+  navigate={(href) => router.history.push(href)}
+>
+  <Outlet />
+</AppShell>
+```
+
+Plain `<a href>` links inside open without a page reload. Add `rel="external"` to links to files or the API.
 
 ## Development
 
