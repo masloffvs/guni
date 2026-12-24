@@ -9,6 +9,8 @@ const result = await Bun.build({
   publicPath: "/",
   target: "bun",
   minify: true,
+  // Memoizes components automatically; works only here, `bun dev` skips it
+  reactCompiler: true,
   plugins: [tailwind],
   define: { "process.env.NODE_ENV": JSON.stringify("production") },
 });

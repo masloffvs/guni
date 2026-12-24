@@ -10,5 +10,5 @@
 - Database: Drizzle. After changing `schema.ts`, run `bun run db:generate`. Do not edit applied migrations.
 - Routing: in Docker everything goes through OpenResty (`gateway/nginx.conf`). Do not publish `web` or `server` ports. Keep API routes under `/api`.
 - Animation: `Reveal` from `console-ui` to show and hide a block, `motion/react` for the rest, inside `<MotionConfig reducedMotion="user">`. Simple hover and color changes are plain CSS transitions.
-- Million: use `block()` from `million/react` only for frequently updated components with simple props.
+- Performance: the React Compiler memoizes components in the production build. Do not add `useMemo`, `useCallback` or `memo` by default, and keep renders pure: no writes to refs or outer variables.
 - Check: `bun run typecheck`.

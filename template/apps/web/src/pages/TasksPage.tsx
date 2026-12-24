@@ -28,7 +28,6 @@ export function TasksPage() {
       {!tasks && !failed && <Spinner />}
       {tasks && (
         <div className="flex flex-col gap-3">
-          {/* Metric is wrapped in Million's block() */}
           <MetricGrid>
             <Metric label={t.total} value={tasks.length} />
             <Metric label={t.done} value={done} />

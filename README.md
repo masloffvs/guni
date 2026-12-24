@@ -23,7 +23,7 @@ for any package; use `bun add -g` in that case.
 
 | What's inside | Stack |
 | --- | --- |
-| `apps/web` | React 19, TanStack Router, Motion, Million, Tailwind 4, console-ui |
+| `apps/web` | React 19, TanStack Router, Motion, Tailwind 4, console-ui |
 | `apps/server` | Elysia, Drizzle, migrations on startup |
 | `gateway` | OpenResty: single entry point, `/api/*` goes to the server, the rest to the web app |
 | `compose.yaml` | separate `gateway`, `web`, `server` and `postgres` containers |
@@ -154,6 +154,9 @@ It works with any router, for example TanStack Router:
 </AppShell>
 ```
 
+With a hash router (`#/settings`) pass the hash as `path` and leave out `navigate`: the browser follows such links itself.
+To highlight an item for pages outside its path, set `active` on it.
+
 Plain `<a href>` links inside open without a page reload. Add `rel="external"` to links to files or the API.
 
 ## Animation
@@ -162,12 +165,17 @@ Plain `<a href>` links inside open without a page reload. Add `rel="external"` t
 a block. Pages, dialogs and menus fade in with plain CSS. Everything respects the reduced motion setting of the OS. For your own animations add
 `motion` to the app and import from `motion/react`; the starter already has it.
 
+## Performance
+
+The starter turns on the React Compiler that is built into Bun: `reactCompiler: true` in `apps/web/build.ts`. It memoizes
+components of the app, so `useMemo`, `useCallback` and `memo` are rarely needed. Bun marks the option as experimental.
+It works only in the production build (`bun dev` skips it) and only for app code, not for `node_modules`.
+
+For lists of thousands of rows use `pageSize` in `DataTable` or `@tanstack/react-virtual`.
+
 ## Development
 
 `bun install`, `bun run lint`, `bun run typecheck`. New icon: add its name to `scripts/icons.ts` and run `bun run icons`.
-
-`Metric` is wrapped in `block()` from `million/react`. Million 3.x has not been updated for a long time and does not know
-React 19 types: if something breaks after a React update, remove the wrapper in `src/molecules/Metric.tsx`.
 
 On every push and PR, GitHub Actions runs the linter, checks types and starts the starter in Docker.
 After a push to `main` the verified `guni-starter.zip` is published as a new release.

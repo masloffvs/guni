@@ -2,7 +2,7 @@
 
 | Part | Stack |
 | --- | --- |
-| `apps/web` | React 19, TanStack Router, Motion, Million, Tailwind 4, console-ui |
+| `apps/web` | React 19, TanStack Router, Motion, Tailwind 4, console-ui |
 | `apps/server` | Elysia, Drizzle, Postgres |
 | `gateway` | OpenResty: `/api/*` goes to the server, everything else to the web app |
 

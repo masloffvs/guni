@@ -11,7 +11,6 @@
     "@elysiajs/eden": "^1.4.9",
     "@tanstack/react-router": "^1.172.1",
     "console-ui": "github:masloffvs/guni",
-    "million": "^3.1.11",
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
