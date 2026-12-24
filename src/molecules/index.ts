@@ -19,6 +19,7 @@ export * from "./Menu";
 export * from "./RankBars";
 export * from "./MenuItem";
 export * from "./MenuSection";
+export * from "./ThemeSwitch";
 export * from "./Select";
 export * from "./Tabs";
 export * from "./Pagination";

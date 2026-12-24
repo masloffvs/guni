@@ -14,6 +14,8 @@ const icons: Record<string, string> = {
   close: "close",
   collapse: "first_page",
   campaign: "campaign",
+  contrast: "contrast",
+  darkMode: "dark_mode",
   dataset: "dataset",
   expandMore: "keyboard_arrow_down",
   help: "help",
@@ -27,12 +29,14 @@ const icons: Record<string, string> = {
   filter: "filter_list",
   group: "group",
   hub: "hub",
+  lightMode: "light_mode",
   menu: "menu",
   monitoring: "monitoring",
   panelClose: "left_panel_close",
   panelOpen: "left_panel_open",
   refresh: "refresh",
   search: "search",
+  settings: "settings",
   warning: "warning",
 };
 

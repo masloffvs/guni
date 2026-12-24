@@ -30,6 +30,10 @@ export const ru: Messages = {
   stepPassed: "Пройдено",
   stepWaiting: "Не проверено",
   submitSearch: "Найти",
+  theme: "Тема",
+  themeDark: "Тёмная",
+  themeLight: "Светлая",
+  themeSystem: "Системная",
   time: "Время",
   total: "Всего",
 };

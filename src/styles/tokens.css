@@ -1,45 +1,57 @@
-/* The only place with colors, radii and the font. Components use tokens only. */
+/* The only place with colors, radii and the font. Components use tokens only.
+   light-dark(light, dark): the theme is chosen by color-scheme, see the end of the file. */
 @theme {
   --font-sans: "Google Sans Variable", Roboto, "Segoe UI", system-ui, sans-serif;
 
   --text-ui: 0.8125rem;
   --text-ui--line-height: 1.25rem;
 
-  --color-frame: #f0f4fd;
-  --color-surface: #ffffff;
-  --color-field: #dfe5f5;
-  --color-subtle: #f6f8fd;
+  --color-frame: light-dark(#f0f4fd, #12141c);
+  --color-surface: light-dark(#ffffff, #1a1d28);
+  --color-field: light-dark(#dfe5f5, #2a2f42);
+  --color-subtle: light-dark(#f6f8fd, #212533);
   --color-tag: #5b7590;
   --color-action: #5566bd;
-  --color-action-hover: #47569f;
+  --color-action-hover: light-dark(#47569f, #5f70c8);
 
-  --shadow-popup: 0 1px 3px rgb(31 40 82 / 0.18), 0 4px 12px 2px rgb(31 40 82 / 0.12);
-  --color-header: #e9eef9;
-  --color-hover: #e8edfa;
-  --color-line: #d3d9ea;
-  --color-outline: #bcc5df;
+  --shadow-popup: 0 1px 3px light-dark(rgb(31 40 82 / 0.18), rgb(0 0 0 / 0.5)), 0 4px 12px 2px light-dark(rgb(31 40 82 / 0.12), rgb(0 0 0 / 0.4));
+  --color-header: light-dark(#e9eef9, #232838);
+  --color-hover: light-dark(#e8edfa, #2a3042);
+  --color-line: light-dark(#d3d9ea, #31374b);
+  --color-outline: light-dark(#bcc5df, #59628a);
 
-  --color-ink: #1f2852;
-  --color-muted: #55597a;
+  --color-ink: light-dark(#1f2852, #e4e7f5);
+  --color-muted: light-dark(#55597a, #a5abc6);
 
-  --color-primary: #3b53a8;
-  --color-primary-hover: #2e4390;
-  --color-primary-soft: #dfeafc;
+  --color-primary: light-dark(#3b53a8, #a9b8f5);
+  --color-primary-hover: light-dark(#2e4390, #c3cdf9);
+  --color-primary-soft: light-dark(#dfeafc, #2b3557);
 
-  --color-success: #137333;
-  --color-success-soft: #e6f4ea;
-  --color-warning: #8a4f00;
-  --color-warning-soft: #fef3d8;
-  --color-danger: #b3261e;
-  --color-danger-soft: #fce8e6;
+  --color-success: light-dark(#137333, #7fd394);
+  --color-success-soft: light-dark(#e6f4ea, #17331f);
+  --color-warning: light-dark(#8a4f00, #f2c06b);
+  --color-warning-soft: light-dark(#fef3d8, #3a2c0f);
+  --color-danger: light-dark(#b3261e, #f5a69f);
+  --color-danger-soft: light-dark(#fce8e6, #43201e);
 
   /* Chart series. Keep the order: adjacent colors stay distinguishable with color blindness */
-  --color-series-1: #3b53a8;
+  --color-series-1: light-dark(#3b53a8, #7d93ea);
   --color-series-2: #eb6834;
   --color-series-3: #1baf7a;
   --color-series-4: #eda100;
   --color-series-5: #e87ba4;
 
-  --color-scroll: #c3c9da;
-  --color-scroll-hover: #9aa2bb;
+  --color-scroll: light-dark(#c3c9da, #3c435b);
+  --color-scroll-hover: light-dark(#9aa2bb, #59617e);
+}
+
+/* Set by useTheme on <html>. Without the attribute the theme is light. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-theme="system"] {
+  color-scheme: light dark;
 }

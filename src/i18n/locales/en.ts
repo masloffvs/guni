@@ -28,6 +28,10 @@ export const en = {
   stepPassed: "Passed",
   stepWaiting: "Not checked",
   submitSearch: "Search",
+  theme: "Theme",
+  themeDark: "Dark",
+  themeLight: "Light",
+  themeSystem: "System",
   time: "Time",
   total: "Total",
 };
