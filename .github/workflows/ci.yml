@@ -73,6 +73,12 @@ jobs:
           curl -fsSI http://127.0.0.1:3000/ | grep -i "^server: openresty"
           curl -fsS --json '{"title":"smoke"}' http://127.0.0.1:3000/api/tasks
           curl -fsS http://127.0.0.1:3000/api/tasks | grep -q smoke
+          # The calculation goes through Kafka to the workers and back
+          curl -fsS --retry 5 --retry-all-errors "http://127.0.0.1:3000/api/primes?to=1000000" | tee /dev/stderr | grep -q '"count":78498'
+          # Both API replicas answer
+          test "$(for i in $(seq 10); do curl -fsS http://127.0.0.1:3000/api/health; echo; done | sort -u | wc -l)" = 2
+          # The timer reaches a worker within a minute
+          timeout 90 sh -c 'until docker compose logs worker | grep -q Heartbeat; do sleep 3; done'
 
       - uses: actions/upload-artifact@v7
         with:

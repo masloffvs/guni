@@ -24,14 +24,17 @@ for any package; use `bun add -g` in that case.
 | What's inside | Stack |
 | --- | --- |
 | `apps/web` | React 19, TanStack Router, Motion, Tailwind 4, console-ui |
-| `apps/server` | Elysia, Drizzle, migrations on startup |
-| `gateway` | OpenResty: single entry point, `/api/*` goes to the server, the rest to the web app |
-| `compose.yaml` | separate `gateway`, `web`, `server` and `postgres` containers |
+| `apps/server` | Elysia, Drizzle, migrations on startup; two replicas by default |
+| `apps/worker` | heavy calculations outside the API; any number of replicas |
+| `apps/timer` | cron: puts jobs in the queue on schedule |
+| `packages/bridge` | `$bridge`: typed calls to the workers over Kafka |
+| `gateway` | OpenResty: single entry point, balances `/api/*` between the replicas, the rest goes to the web app |
+| `compose.yaml` | all of the above in separate containers, plus `postgres` and `kafka` |
 
 | Command | What it does |
 | --- | --- |
 | `bun run up` / `bun run down` | start everything in Docker / stop it |
-| `bun dev` | Postgres in Docker, server and web app run locally with hot reload |
+| `bun dev` | Postgres and Kafka in Docker, everything else runs locally with hot reload |
 | `bun run db:generate` | create a migration after editing `schema.ts` |
 | `bun run typecheck` | check types |
 
