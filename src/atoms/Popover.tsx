@@ -44,6 +44,8 @@ export function Popover({ trigger, children, align = "start", onOpen, className 
       removeEventListener("resize", place);
       removeEventListener("scroll", place, true);
     };
+    // Нужен только момент открытия: place и onOpen новые на каждом рендере
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   return (
@@ -56,7 +58,11 @@ export function Popover({ trigger, children, align = "start", onOpen, className 
         onToggle={(e) => setOpen(e.newState === "open")}
         className={cn("bg-frame text-ink shadow-popup fixed inset-auto m-0 max-h-[min(24rem,80vh)] overflow-auto rounded-xl border-0 p-0", className)}
       >
-        {open && children(() => panel.current?.hidePopover())}
+        {
+          // ref читается только при вызове close, а не при рендере
+          // oxlint-disable-next-line react/refs
+          open && children(() => panel.current?.hidePopover())
+        }
       </div>
     </>
   );

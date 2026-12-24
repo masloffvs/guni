@@ -54,7 +54,10 @@ export function DataTable<T>({
 
   const mark = (keys: string[], on: boolean) => {
     const next = new Set(selected);
-    for (const key of keys) on ? next.add(key) : next.delete(key);
+    for (const key of keys) {
+      if (on) next.add(key);
+      else next.delete(key);
+    }
     onSelectedChange?.(next);
   };
 

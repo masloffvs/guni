@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    // Срабатывает и на загрузку данных, где setState идёт уже после ответа сервера
+    "react/set-state-in-effect": "off"
+  },
+  "ignorePatterns": ["dist"]
+}

@@ -12,6 +12,7 @@
   "sideEffects": ["*.css"],
   "scripts": {
     "icons": "bun scripts/icons.ts",
+    "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
@@ -24,6 +25,7 @@
     "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.99.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
