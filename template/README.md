@@ -2,7 +2,7 @@
 
 | Part | Stack |
 | --- | --- |
-| `apps/web` | React 19, Million, Tailwind 4, console-ui |
+| `apps/web` | React 19, TanStack Router, Million, Tailwind 4, console-ui |
 | `apps/server` | Elysia, Drizzle, Postgres |
 | `gateway` | OpenResty: `/api/*` goes to the server, everything else to the web app |
 
@@ -29,9 +29,20 @@ Routes live in `apps/server/src/routes` and are registered in `app.ts`. The web 
 (`apps/web/src/api.ts`) with types taken straight from the server, so there is nothing to generate.
 Both are served from one address, so CORS is not needed.
 
+## Pages and menu
+
+`apps/web/src/shell.tsx` holds the project name and the side menu. `AppShell` from `console-ui` does the rest: top bar,
+active item, links without a page reload and the theme switch. To add a page:
+
+1. Create it in `apps/web/src/pages`.
+2. Add a route in `apps/web/src/router.tsx`.
+3. Add a menu item in `shell.tsx`.
+
+The theme follows the system until the user picks light or dark.
+
 ## Languages
 
-English is the default, Russian is built in; the switch is in the top bar and the choice is saved in the browser.
+English is the default, Russian is built in; the switch is on the Settings page and the choice is saved in the browser.
 Texts are in `apps/web/src/i18n`, one folder per language. `console-ui` brings translations of its own labels;
 you can override them there too. How to add texts and languages: `apps/web/src/i18n/README.md`.
 

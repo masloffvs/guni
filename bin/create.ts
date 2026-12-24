@@ -31,7 +31,7 @@ await rename(join(target, "gitignore"), join(target, ".gitignore"));
 await rename(join(target, "env.example"), join(target, ".env.example"));
 await rename(join(target, "apps/web/bunfig"), join(target, "apps/web/bunfig.toml"));
 
-for (const file of ["package.json", "compose.yaml", "README.md", "apps/web/src/index.html", "apps/web/src/App.tsx"]) {
+for (const file of ["package.json", "compose.yaml", "README.md", "apps/web/src/index.html", "apps/web/src/shell.tsx"]) {
   const path = join(target, file);
   await Bun.write(path, (await Bun.file(path).text()).replaceAll("__NAME__", name));
 }

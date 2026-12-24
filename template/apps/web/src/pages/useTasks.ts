@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api } from "./api";
+import { api } from "../api";
 
 const load = () => api.tasks.get();
 export type Task = NonNullable<Awaited<ReturnType<typeof load>>["data"]>[number];

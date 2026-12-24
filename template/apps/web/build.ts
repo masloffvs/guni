@@ -5,6 +5,8 @@ await rm("dist", { recursive: true, force: true });
 const result = await Bun.build({
   entrypoints: ["server.ts"],
   outdir: "dist",
+  // Absolute asset URLs: relative ones break on nested pages
+  publicPath: "/",
   target: "bun",
   minify: true,
   plugins: [tailwind],

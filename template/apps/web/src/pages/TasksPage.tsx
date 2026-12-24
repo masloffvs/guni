@@ -1,35 +1,18 @@
-import { Alert, Button, Checkbox, ConsoleLayout, DataTable, Icon, IconButton, Metric, MetricGrid, PageHeader, Select, SideNav, Spinner, TopBar } from "console-ui";
+import { Alert, Button, Checkbox, DataTable, Icon, IconButton, Metric, MetricGrid, PageHeader, Spinner } from "console-ui";
 import { useState } from "react";
-import { CreateTask } from "./components/CreateTask";
-import { useLanguage, useTexts } from "./i18n";
+import { CreateTask } from "../components/CreateTask";
+import { useLanguage, useTexts } from "../i18n";
 import { useTasks } from "./useTasks";
 
-export function App() {
+export function TasksPage() {
   const t = useTexts();
-  const { locale, setLocale, options } = useLanguage();
+  const { locale } = useLanguage();
   const { tasks, failed, add, setDone, remove } = useTasks();
   const [creating, setCreating] = useState(false);
   const done = tasks?.filter((task) => task.done).length ?? 0;
 
   return (
-    <ConsoleLayout
-      header={(toggle) => (
-        <TopBar
-          brand="__NAME__"
-          onToggleNav={toggle}
-          actions={<Select label={t.language} options={options} value={locale} onChange={setLocale} />}
-        />
-      )}
-      nav={(collapsed, toggle) => (
-        <SideNav
-          title={t.sections}
-          icon={<Icon name="dashboard" />}
-          items={[{ href: "/", label: t.tasks, icon: <Icon name="table" />, active: true }]}
-          collapsed={collapsed}
-          onToggle={toggle}
-        />
-      )}
-    >
+    <>
       <PageHeader
         title={t.tasks}
         actions={
@@ -62,6 +45,6 @@ export function App() {
         </div>
       )}
       <CreateTask open={creating} onClose={() => setCreating(false)} onCreate={add} />
-    </ConsoleLayout>
+    </>
   );
 }
