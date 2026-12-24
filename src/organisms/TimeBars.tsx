@@ -22,6 +22,8 @@ interface Props {
   /** Values are bytes: scale ticks are multiples of 1024. */
   bytes?: boolean;
   totalLabel?: string;
+  /** What the caption shows without hover: the sum over all points, or the average over points with data (levels such as load or memory). */
+  summary?: "sum" | "average";
   timeLabel?: string;
 }
 
@@ -37,19 +39,20 @@ export function niceMax(value: number, bytes = false) {
 
 /** Bars over time with stacked series. Exact numbers are shown on hover and in a hidden table. */
 export function TimeBars({
-  title, series, points, format = String, bytes, formatTime, emptyText, totalLabel, timeLabel,
+  title, series, points, format = String, bytes, formatTime, emptyText, totalLabel, summary = "sum", timeLabel,
 }: Props) {
   const t = useMessages();
   const [hover, setHover] = useState<number | null>(null);
   const titleId = useId();
   const sum = (p: TimePoint) => series.reduce((n, s) => n + (p.values[s.key] ?? 0), 0);
-  const total = points.reduce((n, p) => n + sum(p), 0);
+  const share = summary === "average" ? 1 / Math.max(1, points.filter((p) => sum(p) > 0).length) : 1;
+  const total = points.reduce((n, p) => n + sum(p), 0) * share;
   const max = niceMax(Math.max(0, ...points.map(sum)), bytes);
   const active = hover === null ? undefined : points[hover];
-  const shown = (key: string) => (active ? active.values[key] ?? 0 : points.reduce((n, p) => n + (p.values[key] ?? 0), 0));
+  const shown = (key: string) => (active ? active.values[key] ?? 0 : points.reduce((n, p) => n + (p.values[key] ?? 0), 0) * share);
 
   return (
-    <figure aria-labelledby={titleId} className="border-outline flex min-w-0 flex-col gap-2 rounded-2xl border px-4 py-3">
+    <figure aria-labelledby={titleId} className="border-outline relative flex min-w-0 flex-col gap-2 rounded-2xl border px-4 py-3">
       <figcaption className="flex flex-wrap items-baseline gap-x-3">
         <span id={titleId} className="text-[0.9375rem]">{title}</span>
         <span className="text-muted ml-auto text-xs tabular-nums">{active ? `${formatTime(active.time)}: ${format(sum(active))}` : `${totalLabel ?? t.total}: ${format(total)}`}</span>
