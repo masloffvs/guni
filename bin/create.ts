@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-/** Создаёт проект из template/: bunx github:masloffvs/guni my-app */
+/** Создаёт проект из template/: console-ui my-app */
 import { cp, mkdir, readdir, rename } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 
@@ -14,7 +14,7 @@ const [folder, ...extra] = args.filter((a) => !a.startsWith("-"));
 const unknown = flags.filter((f) => f !== "--no-install");
 
 if (!folder || extra.length || unknown.length) {
-  fail("Использование: bunx github:masloffvs/guni <папка> [--no-install]");
+  fail("Использование: console-ui <папка> [--no-install]");
 }
 
 const target = resolve(folder!);

@@ -6,14 +6,16 @@
 ## Новый проект
 
 ```sh
-bunx github:masloffvs/guni my-app
+bun add -g github:masloffvs/guni   # один раз; повторить, чтобы обновить шаблон
+console-ui my-app
 cd my-app
 bun run up
 ```
 
 Откроется на http://localhost:3000. Нужны Bun и запущенный Docker. Папка должна быть пустой, вместо имени можно указать `.`.
 
-Именно `bunx`: встроенный `bun init` сторонние шаблоны не принимает, а `bun create masloffvs/guni` скопирует саму библиотеку.
+Встроенный `bun init` сторонние шаблоны не принимает, а `bun create masloffvs/guni` скопирует саму библиотеку.
+Без установки: `bunx github:masloffvs/guni my-app`. В Bun 1.5.0 на Windows `bunx` может падать с `EBUSY` на любом пакете, тогда ставь через `bun add -g`.
 
 | Что внутри | Стек |
 | --- | --- |
