@@ -9,5 +9,6 @@
 - API: Elysia, routes in `apps/server/src/routes`, input is validated with `t` schemas. The web app sends requests only through `apps/web/src/api.ts`.
 - Database: Drizzle. After changing `schema.ts`, run `bun run db:generate`. Do not edit applied migrations.
 - Routing: in Docker everything goes through OpenResty (`gateway/nginx.conf`). Do not publish `web` or `server` ports. Keep API routes under `/api`.
+- Animation: `Reveal` from `console-ui` to show and hide a block, `motion/react` for the rest, inside `<MotionConfig reducedMotion="user">`. Simple hover and color changes are plain CSS transitions.
 - Million: use `block()` from `million/react` only for frequently updated components with simple props.
 - Check: `bun run typecheck`.

@@ -1,4 +1,4 @@
-import { Alert, Button, Checkbox, DataTable, Icon, IconButton, Metric, MetricGrid, PageHeader, Spinner } from "console-ui";
+import { Alert, Button, Checkbox, DataTable, Icon, IconButton, Metric, MetricGrid, PageHeader, Reveal, Spinner } from "console-ui";
 import { useState } from "react";
 import { CreateTask } from "../components/CreateTask";
 import { useLanguage, useTexts } from "../i18n";
@@ -22,7 +22,9 @@ export function TasksPage() {
           </Button>
         }
       />
-      {failed && <Alert tone="danger">{t.requestFailed}</Alert>}
+      <Reveal show={failed}>
+        <Alert tone="danger">{t.requestFailed}</Alert>
+      </Reveal>
       {!tasks && !failed && <Spinner />}
       {tasks && (
         <div className="flex flex-col gap-3">
