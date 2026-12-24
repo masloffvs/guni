@@ -56,7 +56,7 @@ export function Popover({ trigger, children, align = "start", onOpen, className 
         id={id}
         popover="auto"
         onToggle={(e) => setOpen(e.newState === "open")}
-        className={cn("bg-frame text-ink shadow-popup fixed inset-auto m-0 max-h-[min(24rem,80vh)] overflow-auto rounded-xl border-0 p-0", className)}
+        className={cn("bg-frame text-ink shadow-popup fixed inset-auto m-0 max-h-[min(24rem,80vh)] overflow-auto rounded-xl border-0 p-0 transition-opacity duration-100 motion-reduce:transition-none starting:open:opacity-0", className)}
       >
         {
           // The ref is read only when close is called, not during render

@@ -66,7 +66,7 @@ export function AppShell({ name, nav, path, navigate, navTitle, start, search, a
   };
 
   return (
-    <div ref={root} onClick={open} className="contents">
+    <div ref={root} onClick={open} className="contents [&_main>*]:transition-opacity [&_main>*]:duration-200 [&_main>*]:motion-reduce:transition-none [&_main>*]:starting:opacity-0">
       <ConsoleLayout
         header={(toggle) => (
           <TopBar

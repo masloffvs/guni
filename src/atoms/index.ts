@@ -11,5 +11,6 @@ export * from "./Checkbox";
 export * from "./Switch";
 export * from "./Tag";
 export * from "./Popover";
+export * from "./Reveal";
 export * from "./EmptyArt";
 export * from "./Help";

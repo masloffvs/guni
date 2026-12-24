@@ -32,7 +32,7 @@ export function Dialog({ open, onClose, title, actions, footer, children }: Prop
       aria-labelledby={titleId}
       onClose={onClose}
       onPointerDown={(e) => e.target === e.currentTarget && onClose()}
-      className="bg-subtle text-ink shadow-popup m-auto max-h-[85vh] w-[min(48rem,calc(100vw-2rem))] rounded-2xl p-0 [--field-bg:var(--color-subtle)] backdrop:bg-black/35"
+      className="bg-subtle text-ink shadow-popup m-auto max-h-[85vh] w-[min(48rem,calc(100vw-2rem))] rounded-2xl p-0 transition-[opacity,scale] duration-150 motion-reduce:transition-none starting:open:scale-95 starting:open:opacity-0 [--field-bg:var(--color-subtle)] backdrop:bg-black/35"
     >
       {open && (
         <div className="flex max-h-[85vh] flex-col">

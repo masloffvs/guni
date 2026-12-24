@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { LayoutGroup, MotionConfig } from "motion/react";
+import { useId, type ReactNode } from "react";
 import { Icon } from "../atoms/Icon";
 import { IconButton } from "../atoms/IconButton";
 import { NavItem, type NavEntry } from "../molecules/NavItem";
@@ -18,6 +19,7 @@ interface Props {
 
 export function SideNav({ title, icon, items, collapsed, onToggle, footer, expandLabel, collapseLabel }: Props) {
   const t = useMessages();
+  const id = useId();
   return (
     <nav aria-label={title} className={cn("flex shrink-0 flex-col gap-0.5 overflow-y-auto pb-2 max-sm:w-12", collapsed ? "w-12" : "w-52")}>
       <div className="flex h-11 shrink-0 items-center gap-2 pr-2 pl-4">
@@ -29,9 +31,14 @@ export function SideNav({ title, icon, items, collapsed, onToggle, footer, expan
         )}
         <IconButton icon={<Icon name={collapsed ? "panelOpen" : "panelClose"} />} label={collapsed ? (expandLabel ?? t.expandMenu) : (collapseLabel ?? t.collapseMenu)} onClick={onToggle} className="max-sm:hidden" />
       </div>
-      {items.map((item) => (
-        <NavItem key={item.href} {...item} collapsed={collapsed} />
-      ))}
+      {/* The highlight slides to the active item */}
+      <MotionConfig reducedMotion="user" transition={{ type: "spring", duration: 0.35, bounce: 0.15 }}>
+        <LayoutGroup id={id}>
+          {items.map((item) => (
+            <NavItem key={item.href} {...item} collapsed={collapsed} />
+          ))}
+        </LayoutGroup>
+      </MotionConfig>
       {!collapsed && footer && <div className="text-muted mt-auto px-4 text-xs max-sm:hidden">{footer}</div>}
     </nav>
   );

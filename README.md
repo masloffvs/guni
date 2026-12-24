@@ -23,7 +23,7 @@ for any package; use `bun add -g` in that case.
 
 | What's inside | Stack |
 | --- | --- |
-| `apps/web` | React 19, TanStack Router, Million, Tailwind 4, console-ui |
+| `apps/web` | React 19, TanStack Router, Motion, Million, Tailwind 4, console-ui |
 | `apps/server` | Elysia, Drizzle, migrations on startup |
 | `gateway` | OpenResty: single entry point, `/api/*` goes to the server, the rest to the web app |
 | `compose.yaml` | separate `gateway`, `web`, `server` and `postgres` containers |
@@ -155,6 +155,12 @@ It works with any router, for example TanStack Router:
 ```
 
 Plain `<a href>` links inside open without a page reload. Add `rel="external"` to links to files or the API.
+
+## Animation
+
+[Motion](https://motion.dev) (formerly Framer Motion) is built in: the menu highlight slides, `Reveal` shows and hides
+a block. Pages, dialogs and menus fade in with plain CSS. Everything respects the reduced motion setting of the OS. For your own animations add
+`motion` to the app and import from `motion/react`; the starter already has it.
 
 ## Development
 

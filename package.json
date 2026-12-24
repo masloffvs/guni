@@ -32,6 +32,7 @@
     "typescript": "^7.1.2"
   },
   "dependencies": {
-    "million": "^3.1.11"
+    "million": "^3.1.11",
+    "motion": "^15.0.3"
   }
 }
