@@ -2,6 +2,7 @@ export * from "./DataTable";
 export * from "./PageHeader";
 export * from "./RefreshButton";
 export * from "./Section";
+export * from "./TimeBars";
 export * from "./SideNav";
 export * from "./TopBar";
 export * from "./Dialog";
