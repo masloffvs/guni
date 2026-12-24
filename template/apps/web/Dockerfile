@@ -4,6 +4,9 @@ WORKDIR /app
 COPY package.json bun.lock tsconfig.json ./
 COPY apps/server/package.json apps/server/
 COPY apps/web/package.json apps/web/
+COPY apps/worker/package.json apps/worker/
+COPY apps/timer/package.json apps/timer/
+COPY packages/bridge/package.json packages/bridge/
 RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile
 COPY apps/web apps/web
 RUN cd apps/web && bun run build

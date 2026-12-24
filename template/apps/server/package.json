@@ -4,13 +4,14 @@
   "type": "module",
   "exports": { ".": "./src/app.ts" },
   "scripts": {
-    "dev": "bun --env-file=../../.env --watch src/index.ts",
-    "build": "bun build src/index.ts --target=bun --minify --outdir=dist",
+    "dev": "cd ../.. && MIGRATIONS_DIR=apps/server/drizzle bun --env-file=.env --watch apps/server/src/index.ts",
+    "build": "bun ../../packages/bridge/build.ts",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:studio": "bun --env-file=../../.env run drizzle-kit studio"
   },
   "dependencies": {
+    "@app/bridge": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "elysia": "^1.4.34",
     "postgres": "^4.3.0"

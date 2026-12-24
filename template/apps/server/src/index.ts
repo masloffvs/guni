@@ -1,8 +1,11 @@
-import { migrate } from "drizzle-orm/postgres-js/migrator";
+import { $bridge } from "@app/bridge";
 import { app } from "./app";
-import { db } from "./db";
+import { applyMigrations } from "./db/migrate";
 
-await migrate(db, { migrationsFolder: "./drizzle" });
+await applyMigrations();
+
+// In the background: without Kafka only the routes that need workers fail
+$bridge.connect().catch((error) => console.error("Bridge:", error.message));
 
 app.listen({
   hostname: process.env.API_HOST ?? "127.0.0.1",
