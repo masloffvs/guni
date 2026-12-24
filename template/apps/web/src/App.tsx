@@ -1,12 +1,12 @@
-import { Alert, Button, Checkbox, ConsoleLayout, DataTable, Icon, IconButton, Metric, MetricGrid, PageHeader, Select, SideNav, Spinner, TopBar, locales, useLocale, type Locale } from "console-ui";
+import { Alert, Button, Checkbox, ConsoleLayout, DataTable, Icon, IconButton, Metric, MetricGrid, PageHeader, Select, SideNav, Spinner, TopBar } from "console-ui";
 import { useState } from "react";
 import { CreateTask } from "./components/CreateTask";
-import { useTexts } from "./i18n";
+import { useLanguage, useTexts } from "./i18n";
 import { useTasks } from "./useTasks";
 
-export function App({ onLocaleChange }: { onLocaleChange: (locale: Locale) => void }) {
+export function App() {
   const t = useTexts();
-  const locale = useLocale();
+  const { locale, setLocale, options } = useLanguage();
   const { tasks, failed, add, setDone, remove } = useTasks();
   const [creating, setCreating] = useState(false);
   const done = tasks?.filter((task) => task.done).length ?? 0;
@@ -17,7 +17,7 @@ export function App({ onLocaleChange }: { onLocaleChange: (locale: Locale) => vo
         <TopBar
           brand="__NAME__"
           onToggleNav={toggle}
-          actions={<Select label={t.language} options={locales} value={locale} onChange={(value) => onLocaleChange(value as Locale)} />}
+          actions={<Select label={t.language} options={options} value={locale} onChange={setLocale} />}
         />
       )}
       nav={(collapsed, toggle) => (

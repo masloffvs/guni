@@ -32,7 +32,8 @@ Both are served from one address, so CORS is not needed.
 ## Languages
 
 English is the default, Russian is built in; the switch is in the top bar and the choice is saved in the browser.
-App texts are in `apps/web/src/i18n.ts`; `console-ui` translates its own labels through `I18nProvider`.
+Texts are in `apps/web/src/i18n`, one folder per language. `console-ui` brings translations of its own labels;
+you can override them there too. How to add texts and languages: `apps/web/src/i18n/README.md`.
 
 ## Gateway
 
