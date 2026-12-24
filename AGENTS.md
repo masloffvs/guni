@@ -29,6 +29,8 @@ React 19 + Tailwind 4, плотный интерфейс в духе Google Clou
 | Таблица | `DataTable` (`columns`, `rows`, `rowKey`; сортировка, выбор, `pageSize`), `Pagination`, `SortHeader`, `useTableSort` |
 | Разделы и свойства | `Tabs`, `Section`, `Panel`, `Card`, `Accordion`, `KeyValueRow` (внутри `<dl>`), `Breadcrumbs`, `FilterPanel` |
 | Метрики | `MetricGrid` + `Metric` |
+| График по времени | `TimeBars` (`series` до пяти рядов, `points`, `formatTime`; `format`, `bytes` для байтов) |
+| Рейтинг, доли | `RankBars` (`rows`: `key`, `label`, `value`, `text`; `max`, например 1 для долей) |
 | Статусы и метки | `Badge` (`tone`) + `StatusDot`, `Tag`, `Chip` |
 | Сообщения и состояния | `Alert`, `Spinner`, `EmptyState` (+ `EmptyArt`), `ProblemScreen` (раздел не работает: шаги и кнопки починки), `Help` |
 | Низкий уровень | `Popover`, `cn` (склейка классов), `rove` (стрелки в списках) |
