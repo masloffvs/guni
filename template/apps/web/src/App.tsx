@@ -1,53 +1,62 @@
-import { Alert, Button, Checkbox, ConsoleLayout, DataTable, Icon, IconButton, Metric, MetricGrid, PageHeader, SideNav, Spinner, TopBar } from "console-ui";
+import { Alert, Button, Checkbox, ConsoleLayout, DataTable, Icon, IconButton, Metric, MetricGrid, PageHeader, Select, SideNav, Spinner, TopBar, locales, useLocale, type Locale } from "console-ui";
 import { useState } from "react";
 import { CreateTask } from "./components/CreateTask";
+import { useTexts } from "./i18n";
 import { useTasks } from "./useTasks";
 
-export function App() {
-  const { tasks, error, add, setDone, remove } = useTasks();
+export function App({ onLocaleChange }: { onLocaleChange: (locale: Locale) => void }) {
+  const t = useTexts();
+  const locale = useLocale();
+  const { tasks, failed, add, setDone, remove } = useTasks();
   const [creating, setCreating] = useState(false);
-  const done = tasks?.filter((t) => t.done).length ?? 0;
+  const done = tasks?.filter((task) => task.done).length ?? 0;
 
   return (
     <ConsoleLayout
-      header={(toggle) => <TopBar brand="__NAME__" onToggleNav={toggle} />}
+      header={(toggle) => (
+        <TopBar
+          brand="__NAME__"
+          onToggleNav={toggle}
+          actions={<Select label={t.language} options={locales} value={locale} onChange={(value) => onLocaleChange(value as Locale)} />}
+        />
+      )}
       nav={(collapsed, toggle) => (
         <SideNav
-          title="Sections"
+          title={t.sections}
           icon={<Icon name="dashboard" />}
-          items={[{ href: "/", label: "Tasks", icon: <Icon name="table" />, active: true }]}
+          items={[{ href: "/", label: t.tasks, icon: <Icon name="table" />, active: true }]}
           collapsed={collapsed}
           onToggle={toggle}
         />
       )}
     >
       <PageHeader
-        title="Tasks"
+        title={t.tasks}
         actions={
           <Button variant="text" onClick={() => setCreating(true)}>
             <Icon name="add" className="size-4" />
-            Create
+            {t.create}
           </Button>
         }
       />
-      {error && <Alert tone="danger">{error}</Alert>}
-      {!tasks && !error && <Spinner />}
+      {failed && <Alert tone="danger">{t.requestFailed}</Alert>}
+      {!tasks && !failed && <Spinner />}
       {tasks && (
         <div className="flex flex-col gap-3">
           {/* Metric is wrapped in Million's block() */}
           <MetricGrid>
-            <Metric label="Total" value={tasks.length} />
-            <Metric label="Done" value={done} />
+            <Metric label={t.total} value={tasks.length} />
+            <Metric label={t.done} value={done} />
           </MetricGrid>
           <DataTable
             rows={tasks}
-            rowKey={(t) => t.id}
-            emptyText="No tasks yet"
+            rowKey={(task) => task.id}
+            emptyText={t.noTasks}
             columns={[
-              { header: "Done", cell: (t) => <Checkbox aria-label={`Done: ${t.title}`} checked={t.done} onChange={(e) => setDone(t.id, e.target.checked)} /> },
-              { header: "Title", cell: (t) => t.title, sort: (t) => t.title },
-              { header: "Created", cell: (t) => new Date(t.createdAt).toLocaleString(), sort: (t) => new Date(t.createdAt).getTime() },
-              { header: "Actions", cell: (t) => <IconButton icon={<Icon name="delete" />} label={`Delete: ${t.title}`} onClick={() => remove(t.id)} /> },
+              { header: t.done, cell: (task) => <Checkbox aria-label={`${t.done}: ${task.title}`} checked={task.done} onChange={(e) => setDone(task.id, e.target.checked)} /> },
+              { header: t.title, cell: (task) => task.title, sort: (task) => task.title },
+              { header: t.created, cell: (task) => new Date(task.createdAt).toLocaleString(locale), sort: (task) => new Date(task.createdAt).getTime() },
+              { header: t.actions, cell: (task) => <IconButton icon={<Icon name="delete" />} label={`${t.delete}: ${task.title}`} onClick={() => remove(task.id)} /> },
             ]}
           />
         </div>

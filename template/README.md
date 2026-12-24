@@ -29,6 +29,11 @@ Routes live in `apps/server/src/routes` and are registered in `app.ts`. The web 
 (`apps/web/src/api.ts`) with types taken straight from the server, so there is nothing to generate.
 Both are served from one address, so CORS is not needed.
 
+## Languages
+
+English is the default, Russian is built in; the switch is in the top bar and the choice is saved in the browser.
+App texts are in `apps/web/src/i18n.ts`; `console-ui` translates its own labels through `I18nProvider`.
+
 ## Gateway
 
 In Docker only OpenResty is reachable from the host; `web` and `server` are visible only inside the Compose network.

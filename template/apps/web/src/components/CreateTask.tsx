@@ -1,5 +1,6 @@
 import { Button, Dialog, TextField } from "console-ui";
 import { useState } from "react";
+import { useTexts } from "../i18n";
 
 interface Props {
   open: boolean;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function CreateTask({ open, onClose, onCreate }: Props) {
+  const t = useTexts();
   const [title, setTitle] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -25,16 +27,16 @@ export function CreateTask({ open, onClose, onCreate }: Props) {
     <Dialog
       open={open}
       onClose={onClose}
-      title="New task"
+      title={t.newTask}
       footer={
         <>
-          <Button variant="text" onClick={onClose}>Cancel</Button>
-          <Button variant="filled" disabled={!title.trim() || pending} onClick={submit}>Create</Button>
+          <Button variant="text" onClick={onClose}>{t.cancel}</Button>
+          <Button variant="filled" disabled={!title.trim() || pending} onClick={submit}>{t.create}</Button>
         </>
       }
     >
       <TextField
-        label="Title"
+        label={t.title}
         maxLength={200}
         data-autofocus
         value={title}
