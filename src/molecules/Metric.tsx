@@ -14,7 +14,7 @@ function MetricView({ label, value, hint }: MetricProps) {
         {label}
       </dt>
       <dd className="flex items-baseline gap-2">
-        <span className="text-xl leading-7 tabular-nums">{value}</span>
+        <span className="text-xl leading-7 whitespace-nowrap tabular-nums">{value}</span>
         <span className="text-muted text-xs whitespace-nowrap">{hint}</span>
       </dd>
     </div>
