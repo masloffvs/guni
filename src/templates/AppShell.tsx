@@ -10,6 +10,8 @@ export interface ShellPage {
   href: string;
   label: string;
   icon: IconName;
+  /** Overrides the highlight computed from `path` */
+  active?: boolean;
 }
 
 interface Props {
@@ -17,12 +19,14 @@ interface Props {
   name: string;
   /** Pages in the side menu. The current one is highlighted, together with its nested pages. */
   nav: ShellPage[];
-  /** Current path from your router, such as `/tasks` */
+  /** Current path from your router, such as `/tasks`, or `#/tasks` with a hash router */
   path: string;
-  /** Opens a page in your router. Receives path, query and hash of any internal link clicked inside the shell. */
-  navigate: (href: string) => void;
+  /** Opens a page in your router. Receives path, query and hash of any internal link clicked inside the shell. Not needed for a hash router. */
+  navigate?: (href: string) => void;
   /** Heading above the side menu */
   navTitle?: string;
+  /** Icon next to the heading */
+  navIcon?: IconName;
   /** After the project name, such as a Select */
   start?: ReactNode;
   /** Center of the top bar, usually GlobalSearch */
@@ -49,7 +53,7 @@ function internalHref(e: MouseEvent) {
  * Ready-made app frame: top bar, side menu, theme switch and navigation. Works with any router:
  * plain `<a href>` links inside open without a page reload. Mark links to files or the API with `rel="external"`.
  */
-export function AppShell({ name, nav, path, navigate, navTitle, start, search, actions, navFooter, children }: Props) {
+export function AppShell({ name, nav, path, navigate, navTitle, navIcon = "dashboard", start, search, actions, navFooter, children }: Props) {
   const t = useMessages();
   const root = useRef<HTMLDivElement>(null);
 
@@ -59,6 +63,7 @@ export function AppShell({ name, nav, path, navigate, navTitle, start, search, a
   }, [path]);
 
   const open = (e: MouseEvent) => {
+    if (!navigate) return;
     const href = internalHref(e);
     if (href === undefined) return;
     e.preventDefault();
@@ -86,8 +91,8 @@ export function AppShell({ name, nav, path, navigate, navTitle, start, search, a
         nav={(collapsed, toggle) => (
           <SideNav
             title={navTitle ?? t.menu}
-            icon={<Icon name="dashboard" />}
-            items={nav.map((page) => ({ ...page, icon: <Icon name={page.icon} className="size-[18px]" />, active: isActive(page.href, path) }))}
+            icon={<Icon name={navIcon} />}
+            items={nav.map((page) => ({ ...page, icon: <Icon name={page.icon} className="size-[18px]" />, active: page.active ?? isActive(page.href, path) }))}
             collapsed={collapsed}
             onToggle={toggle}
             footer={navFooter}

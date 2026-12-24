@@ -21,7 +21,7 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 
 | Need | Use |
 | --- | --- |
-| App shell | `AppShell` (`name`, `nav`, `path`, `navigate`): top bar, menu, theme and links with any router. Only for a non-standard frame: `ConsoleLayout` + `TopBar` (`GlobalSearch`) + `SideNav` |
+| App shell | `AppShell` (`name`, `nav`, `path`, `navigate`; without `navigate` for a hash router): top bar, menu, theme and links with any router. Only for a non-standard frame: `ConsoleLayout` + `TopBar` (`GlobalSearch`) + `SideNav` |
 | Page title, back link, buttons on the right | `PageHeader` |
 | Buttons | `Button` (`variant`: filled, outline, text), `IconButton` (`label` is required), `SplitButton`, `ButtonGroup`, `RefreshButton`, `TextLink` |
 | Fields | `TextField` (`label`, `help`, `error`, `tall`), `SelectField`, `Select`, `SearchField`, `FilterBar`, `CheckboxField`, `SwitchField`, `Checkbox`, `Switch` |
