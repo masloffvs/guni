@@ -8,7 +8,7 @@ import { useTableSort, type SortOrder } from "./useTableSort";
 export interface Column<T> {
   header: string;
   cell: (row: T) => ReactNode;
-  /** Значение для сортировки. Без него колонка не сортируется. */
+  /** Sort value. Without it the column is not sortable. */
   sort?: (row: T) => string | number;
   numeric?: boolean;
 }
@@ -19,7 +19,7 @@ interface Props<T> {
   rowKey: (row: T) => string;
   locale?: string;
   initialSort?: SortOrder;
-  /** Вместе с onSelectedChange включает колонку чекбоксов. Значения — ключи из rowKey. */
+  /** Together with onSelectedChange enables the checkbox column. Values are keys from rowKey. */
   selected?: ReadonlySet<string>;
   onSelectedChange?: (selected: Set<string>) => void;
   pageSize?: number;
@@ -35,14 +35,14 @@ export function DataTable<T>({
   columns,
   rows,
   rowKey,
-  locale = "ru",
+  locale = "en",
   initialSort,
   selected,
   onSelectedChange,
   pageSize,
-  emptyText = "Нет строк для показа",
-  selectAllLabel = "Выбрать все строки",
-  selectRowLabel = "Выбрать строку",
+  emptyText = "No rows to display",
+  selectAllLabel = "Select all rows",
+  selectRowLabel = "Select row",
 }: Props<T>) {
   const { order, sorted, toggle } = useTableSort(columns, rows, locale, initialSort);
   const [wanted, setPage] = useState(0);

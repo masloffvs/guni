@@ -15,7 +15,7 @@ interface Props {
   collapseLabel?: string;
 }
 
-export function SideNav({ title, icon, items, collapsed, onToggle, footer, expandLabel = "Развернуть меню", collapseLabel = "Свернуть меню" }: Props) {
+export function SideNav({ title, icon, items, collapsed, onToggle, footer, expandLabel = "Expand menu", collapseLabel = "Collapse menu" }: Props) {
   return (
     <nav aria-label={title} className={cn("flex shrink-0 flex-col gap-0.5 overflow-y-auto pb-2 max-sm:w-12", collapsed ? "w-12" : "w-52")}>
       <div className="flex h-11 shrink-0 items-center gap-2 pr-2 pl-4">

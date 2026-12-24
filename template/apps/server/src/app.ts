@@ -10,5 +10,5 @@ export const app = new Elysia({ prefix: "/api" })
   })
   .use(taskRoutes);
 
-/** Тип для Eden: по нему фронтенд знает все маршруты */
+/** Type for Eden: this is how the web app knows every route */
 export type App = typeof app;

@@ -3,7 +3,7 @@ import { Icon } from "../atoms/Icon";
 import { cn } from "../lib/cn";
 
 type Props = ComponentProps<"button"> & {
-  /** true или false показывает колонку галочки, undefined — обычный пункт */
+  /** true or false shows the check mark column, undefined is a plain item */
   checked?: boolean;
   hint?: ReactNode;
   trailing?: ReactNode;

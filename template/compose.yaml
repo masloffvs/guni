@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: app
       POSTGRES_DB: app
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?нет файла .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env file is missing}
     ports:
       - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:

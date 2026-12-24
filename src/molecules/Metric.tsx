@@ -21,6 +21,6 @@ function MetricView({ label, value, hint }: MetricProps) {
   );
 }
 
-/** Million block: при опросе обновляются только изменившиеся текстовые узлы. `as="div"` оставляет разметку dl валидной. */
-// Типы million отстают от React 19, поэтому приведение
+/** Million block: polling updates only the text nodes that changed. `as="div"` keeps the dl markup valid. */
+// Million types lag behind React 19, hence the cast
 export const Metric = block(MetricView, { as: "div" }) as unknown as FC<MetricProps>;

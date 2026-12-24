@@ -6,19 +6,19 @@ export interface Series {
   label: string;
 }
 export interface TimePoint {
-  /** Начало отрезка, ISO. */
+  /** Start of the interval, ISO. */
   time: string;
   values: Record<string, number>;
 }
 interface Props {
   title: string;
-  /** До пяти рядов: порядок задаёт цвет и место в столбике, снизу вверх. */
+  /** Up to five series: the order sets the color and the position in the bar, bottom to top. */
   series: Series[];
   points: TimePoint[];
   format?: (value: number) => string;
   formatTime: (iso: string) => string;
   emptyText?: string;
-  /** Значения в байтах: деления шкалы кратны 1024. */
+  /** Values are bytes: scale ticks are multiples of 1024. */
   bytes?: boolean;
   totalLabel?: string;
   timeLabel?: string;
@@ -26,7 +26,7 @@ interface Props {
 
 const fills = ["bg-series-1", "bg-series-2", "bg-series-3", "bg-series-4", "bg-series-5"];
 
-/** Верх шкалы: круглое число чуть больше самого высокого столбика. */
+/** Top of the scale: a round number slightly above the tallest bar. */
 export function niceMax(value: number, bytes = false) {
   if (value <= 0) return 1;
   const unit = bytes ? 1024 ** Math.floor(Math.log2(value) / 10) : 1;
@@ -34,9 +34,9 @@ export function niceMax(value: number, bytes = false) {
   return [1, 2, 4, 5, 10].map((n) => n * power).find((n) => n >= value)!;
 }
 
-/** Столбики по времени, ряды сложены. Точные числа видны при наведении и в скрытой таблице. */
+/** Bars over time with stacked series. Exact numbers are shown on hover and in a hidden table. */
 export function TimeBars({
-  title, series, points, format = String, bytes, formatTime, emptyText = "За это время данных нет", totalLabel = "Всего", timeLabel = "Время",
+  title, series, points, format = String, bytes, formatTime, emptyText = "No data for this period", totalLabel = "Total", timeLabel = "Time",
 }: Props) {
   const [hover, setHover] = useState<number | null>(null);
   const titleId = useId();

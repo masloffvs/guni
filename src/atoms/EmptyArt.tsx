@@ -1,4 +1,4 @@
-/** Своя иллюстрация пустого списка: открытая коробка в цветах темы. */
+/** Built-in empty list illustration: an open box in theme colors. */
 export function EmptyArt({ className = "size-32" }: { className?: string }) {
   return (
     <svg viewBox="0 0 128 128" className={`text-action ${className}`} aria-hidden fill="currentColor" stroke="currentColor" strokeLinejoin="round">

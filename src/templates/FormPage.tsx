@@ -14,7 +14,7 @@ interface Props {
   error?: ReactNode;
 }
 
-/** Страница создания: назад и заголовок, пояснение, поля столбцом, одна главная кнопка слева внизу. */
+/** Create page: back link and title, description, a column of fields, one primary button at the bottom left. */
 export function FormPage({ title, back, description, children, submitLabel, onSubmit, disabled, pending, error }: Props) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -28,7 +28,7 @@ export function FormPage({ title, back, description, children, submitLabel, onSu
         {children}
         {error}
         <Button type="submit" variant="filled" disabled={disabled || pending} className="mt-4 self-start">
-          {pending ? "Подождите…" : submitLabel}
+          {pending ? "Please wait…" : submitLabel}
         </Button>
       </form>
     </>

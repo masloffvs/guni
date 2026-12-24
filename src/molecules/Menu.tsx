@@ -6,7 +6,7 @@ const items = '[role^="menuitem"]';
 
 interface Props {
   trigger: (props: TriggerProps) => ReactNode;
-  /** MenuSection и MenuItem. close закрывает меню после действия. */
+  /** MenuSection and MenuItem. close closes the menu after an action. */
   children: (close: () => void) => ReactNode;
   align?: "start" | "end";
 }

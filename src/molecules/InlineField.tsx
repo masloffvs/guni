@@ -5,15 +5,15 @@ import { TextField } from "./TextField";
 interface Props {
   label: string;
   value: string;
-  /** Вернуть false, если сохранить не удалось: набранный текст останется */
+  /** Return false if saving failed: the typed text is kept */
   onSave: (value: string) => Promise<boolean>;
   maxLength?: number;
   type?: "text" | "number";
-  /** Текст ошибки для набранного значения: пока он есть, сохранить нельзя */
+  /** Error text for the typed value; saving is blocked while it is set */
   validate?: (value: string) => string | undefined;
 }
 
-/** Правка на месте: кнопка «Сохранить» живёт внутри поля, страница не меняется. */
+/** Inline editing: the Save button lives inside the field, the page does not change. */
 export function InlineField({ label, value, onSave, maxLength, type, validate }: Props) {
   const [draft, setDraft] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -38,7 +38,7 @@ export function InlineField({ label, value, onSave, maxLength, type, validate }:
         onKeyDown={(e) => e.key === "Escape" && setDraft(null)}
         trailing={
           <Button type="submit" variant="text" className="-mr-2" disabled={pending || draft === null || draft === value || Boolean(error)}>
-            Сохранить
+            Save
           </Button>
         }
       />

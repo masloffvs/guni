@@ -8,12 +8,12 @@ interface Point {
 interface Props {
   src: string;
   alt: string;
-  /** Координаты в пикселях самой картинки */
+  /** Coordinates in pixels of the image itself */
   onClick: (point: Point) => void;
   onDrag: (from: Point, to: Point) => void;
 }
 
-/** Снимок удалённой страницы: клик и перетаскивание переводятся в её координаты. */
+/** Snapshot of a remote page: clicks and drags are mapped to its coordinates. */
 export function RemoteScreen({ src, alt, onClick, onDrag }: Props) {
   const start = useRef<Point | null>(null);
   const point = (e: PointerEvent<HTMLImageElement>): Point => {

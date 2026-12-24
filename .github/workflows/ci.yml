@@ -34,12 +34,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.5.0 }
 
-      - name: Создать проект генератором
+      - name: Create a project with the generator
         run: bun bin/create.ts "$RUNNER_TEMP/guni-starter" --no-install
 
-      # Сразу после пуша GitHub может отдать прошлый main, поэтому ставим точный коммит.
-      # Потом убираем его из package.json, чтобы работал bun update; в bun.lock он остаётся.
-      - name: Установить console-ui из этого коммита
+      # Right after a push GitHub may still serve the previous main, so install the exact commit.
+      # Then drop it from package.json so bun update keeps working; bun.lock still pins it.
+      - name: Install console-ui from this commit
         working-directory: ${{ runner.temp }}/guni-starter
         run: |
           sed -i "s|github:masloffvs/guni\"|github:masloffvs/guni#$GITHUB_SHA\"|" apps/web/package.json
@@ -48,12 +48,12 @@ jobs:
           bun install --frozen-lockfile
           grep "guni#${GITHUB_SHA::7}" bun.lock
 
-      - name: Проверить типы
+      - name: Check types
         working-directory: ${{ runner.temp }}/guni-starter
         run: bun run typecheck
 
-      # .env не кладём: пароль в нём сгенерирован и стал бы общим для всех
-      - name: Собрать архив
+      # Leave .env out: its generated password would be shared by everyone
+      - name: Build the archive
         working-directory: ${{ runner.temp }}
         run: |
           find guni-starter -name node_modules -prune -exec rm -rf {} +
@@ -61,8 +61,8 @@ jobs:
           zip -qr guni-starter.zip guni-starter
           unzip -l guni-starter.zip
 
-      # Проверяем ровно то, что скачает пользователь
-      - name: Поднять архив в Docker
+      # Test exactly what the user will download
+      - name: Run the archive in Docker
         run: |
           mkdir "$RUNNER_TEMP/smoke" && cd "$RUNNER_TEMP/smoke"
           unzip -q ../guni-starter.zip && cd guni-starter
@@ -89,12 +89,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with: { name: guni-starter }
-      - name: Выпустить релиз
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           gh release create "starter-${{ github.run_number }}" guni-starter.zip \
             --target "$GITHUB_SHA" --latest --generate-notes \
-            --title "Стартер #${{ github.run_number }}" \
-            --notes 'Скачай `guni-starter.zip`, распакуй, скопируй `.env.example` в `.env`, поменяй пароль и запусти `docker compose up -d --build`. Откроется на http://localhost:3000.'
+            --title "Starter #${{ github.run_number }}" \
+            --notes 'Download `guni-starter.zip`, unpack it, copy `.env.example` to `.env`, change the password and run `docker compose up -d --build`. Opens at http://localhost:3000.'

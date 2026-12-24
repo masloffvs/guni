@@ -6,7 +6,7 @@ import { cn } from "../lib/cn";
 export interface ProblemStep {
   label: string;
   state: "ok" | "fail" | "wait";
-  /** Что сделать, если шаг не прошёл */
+  /** What to do if the step failed */
   hint?: ReactNode;
 }
 
@@ -14,14 +14,14 @@ interface Props {
   title: string;
   children?: ReactNode;
   steps?: ProblemStep[];
-  /** Идёт проверка */
+  /** Check in progress */
   busy?: boolean;
   actions?: ReactNode;
 }
 
-const spoken = { ok: "Пройдено: ", fail: "Ошибка: ", wait: "Не проверено: " };
+const spoken = { ok: "Passed: ", fail: "Failed: ", wait: "Not checked: " };
 
-/** Экран, когда раздел не может работать: что случилось, на каком шаге и кнопки исправления. */
+/** Screen for a section that cannot work: what happened, at which step, and buttons to fix it. */
 export function ProblemScreen({ title, children, steps, busy, actions }: Props) {
   return (
     <section className="flex flex-1 flex-col items-center justify-center px-6 py-8 text-center">
@@ -54,7 +54,7 @@ export function ProblemScreen({ title, children, steps, busy, actions }: Props) 
       <div className="text-muted mt-3 flex h-6 items-center gap-2">
         {busy && (
           <>
-            <Spinner label="Проверяю" /> Проверяю…
+            <Spinner label="Checking" /> Checking…
           </>
         )}
       </div>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Группа пунктов меню. Разделитель между соседними группами рисуется сам. */
+/** Group of menu items. The divider between adjacent groups is drawn automatically. */
 export function MenuSection({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <div role="group" aria-label={title} className="border-outline py-1.5 not-first:border-t">

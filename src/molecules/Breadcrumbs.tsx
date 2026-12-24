@@ -6,7 +6,7 @@ export interface Crumb {
   href?: string;
 }
 
-export function Breadcrumbs({ items, label = "Навигационная цепочка" }: { items: Crumb[]; label?: string }) {
+export function Breadcrumbs({ items, label = "Breadcrumbs" }: { items: Crumb[]; label?: string }) {
   return (
     <nav aria-label={label} className="text-muted flex items-center gap-1">
       {items.map((item, i) => (

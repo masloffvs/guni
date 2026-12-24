@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from "react";
 
-/** Стрелки, Home и End перемещают фокус между элементами, подходящими под selector. */
+/** Arrow keys, Home and End move focus between elements matching the selector. */
 export function rove(event: KeyboardEvent<HTMLElement>, selector: string, axis: "x" | "y" = "y") {
   const [prev, next] = axis === "y" ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"];
   if (![prev, next, "Home", "End"].includes(event.key)) return;

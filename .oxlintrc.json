@@ -3,7 +3,7 @@
   "plugins": ["typescript", "unicorn", "oxc", "react", "import"],
   "categories": { "correctness": "error" },
   "rules": {
-    // Срабатывает и на загрузку данных, где setState идёт уже после ответа сервера
+    // Also fires on data loading, where setState runs after the server responds
     "react/set-state-in-effect": "off"
   },
   "ignorePatterns": ["dist"]

@@ -1,30 +1,30 @@
 # __NAME__
 
-| Часть | Стек |
+| Part | Stack |
 | --- | --- |
 | `apps/web` | React 19, Million, Tailwind 4, console-ui |
 | `apps/server` | Elysia, Drizzle, Postgres |
 
-## Запуск
+## Running
 
-Всё в Docker: `bun run up`, затем http://localhost:3000. Остановить: `bun run down` (данные остаются).
+Everything in Docker: `bun run up`, then open http://localhost:3000. Stop with `bun run down` (data is kept).
 
-Разработка: `bun dev`. Postgres поднимется в Docker, сервер и фронтенд запустятся локально с hot reload.
-Если контейнеры уже подняты через `bun run up`, сначала останови их: порты те же.
+Development: `bun dev`. Postgres starts in Docker, the server and the web app run locally with hot reload.
+If the containers from `bun run up` are running, stop them first: the ports are the same.
 
-Порты и пароль базы лежат в `.env` (в git не попадает). Если файла нет, скопируй `.env.example` в `.env`
-и поменяй пароль до первого запуска.
+Ports and the database password live in `.env` (not committed). If the file is missing, copy `.env.example` to `.env`
+and change the password before the first start.
 
-## База
+## Database
 
-Схема: `apps/server/src/db/schema.ts`. После правки выполни `bun run db:generate` и закоммить
-новую миграцию из `apps/server/drizzle`. Сервер применяет миграции сам при старте.
-Посмотреть данные: `bun run db:studio`.
+Schema: `apps/server/src/db/schema.ts`. After editing it, run `bun run db:generate` and commit
+the new migration from `apps/server/drizzle`. The server applies migrations on startup.
+Browse the data: `bun run db:studio`.
 
 ## API
 
-Маршруты лежат в `apps/server/src/routes` и подключаются в `app.ts`. Фронтенд вызывает их через Eden
-(`apps/web/src/api.ts`) с типами прямо из сервера, генерировать ничего не нужно.
-Браузер ходит на `/api/*` фронтенда, а тот проксирует запрос на сервер, поэтому CORS не нужен.
+Routes live in `apps/server/src/routes` and are registered in `app.ts`. The web app calls them through Eden
+(`apps/web/src/api.ts`) with types taken straight from the server, so there is nothing to generate.
+The browser calls `/api/*` on the web app, which proxies the request to the server, so CORS is not needed.
 
-Авторизации в шаблоне нет: добавь её до публикации наружу.
+The template has no authentication: add it before exposing the app publicly.

@@ -4,7 +4,7 @@ import { Button } from "../atoms/Button";
 interface Props {
   children: ReactNode;
   onClick?: () => void;
-  /** Правая часть, обычно Menu, чей trigger получает переданные пропсы и класс */
+  /** Right part, usually a Menu whose trigger receives the given props and class */
   menu: (props: ComponentProps<"button">) => ReactNode;
 }
 

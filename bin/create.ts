@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-/** Создаёт проект из template/: console-ui my-app */
+/** Creates a project from template/: console-ui my-app */
 import { cp, mkdir, readdir, rename } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 
@@ -14,19 +14,19 @@ const [folder, ...extra] = args.filter((a) => !a.startsWith("-"));
 const unknown = flags.filter((f) => f !== "--no-install");
 
 if (!folder || extra.length || unknown.length) {
-  fail("Использование: console-ui <папка> [--no-install]");
+  fail("Usage: console-ui <folder> [--no-install]");
 }
 
 const target = resolve(folder!);
 const name = basename(target).toLowerCase();
-// Имя идёт в package.json и в имя проекта Docker Compose
-if (!/^[a-z0-9][a-z0-9_-]*$/.test(name)) fail(`Имя «${name}» не подходит: только латиница, цифры, «-» и «_».`);
+// The name goes into package.json and the Docker Compose project name
+if (!/^[a-z0-9][a-z0-9_-]*$/.test(name)) fail(`Invalid name "${name}": use only Latin letters, digits, "-" and "_".`);
 
 await mkdir(target, { recursive: true });
-if ((await readdir(target)).some((f) => f !== ".git")) fail(`Папка ${target} не пустая.`);
+if ((await readdir(target)).some((f) => f !== ".git")) fail(`Folder ${target} is not empty.`);
 
 await cp(join(import.meta.dir, "../template"), target, { recursive: true });
-// При упаковке .gitignore и bunfig.toml выбрасываются, поэтому в шаблоне они лежат под другими именами
+// Packing drops .gitignore and bunfig.toml, so the template stores them under other names
 await rename(join(target, "gitignore"), join(target, ".gitignore"));
 await rename(join(target, "env.example"), join(target, ".env.example"));
 await rename(join(target, "apps/web/bunfig"), join(target, "apps/web/bunfig.toml"));
@@ -44,13 +44,13 @@ await Bun.write(example, env.replace("__PASSWORD__", "change-me"));
 
 if (!flags.includes("--no-install")) {
   const install = Bun.spawnSync([process.execPath, "install"], { cwd: target, stdio: ["inherit", "inherit", "inherit"] });
-  if (!install.success) fail("Файлы созданы, но bun install не прошёл. Запусти его в папке проекта ещё раз.");
+  if (!install.success) fail("Files were created, but bun install failed. Run it again in the project folder.");
 }
 
 console.log(`
-Проект ${name} готов: ${target}
+Project ${name} is ready: ${target}
 
   cd ${folder}${flags.includes("--no-install") ? "\n  bun install" : ""}
-  bun run up     всё в Docker, http://localhost:3000
-  bun dev        разработка с hot reload
+  bun run up     everything in Docker, http://localhost:3000
+  bun dev        development with hot reload
 `);

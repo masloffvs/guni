@@ -1,54 +1,54 @@
-# console-ui: инструкция для агента
+# console-ui: agent guide
 
-React 19 + Tailwind 4, плотный интерфейс в духе Google Cloud Console. Всё импортируется из `"console-ui"`,
-глубоких путей не используй. Точные пропсы смотри в `src/<слой>/<Имя>.tsx` рядом с этим файлом.
+React 19 + Tailwind 4, a dense interface in the style of Google Cloud Console. Everything is imported from `"console-ui"`;
+do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this file.
 
-## Правила
+## Rules
 
-1. Сначала ищи готовый компонент ниже. Свой пиши только если такого нет, в своём проекте, не в `node_modules`.
-2. Цвета только из токенов: `bg-frame bg-surface bg-subtle bg-header bg-hover`, `text-ink text-muted text-primary`,
-   `border-line border-outline`, `bg-{primary,success,warning,danger}-soft`. Без hex и палитры Tailwind.
-3. Плотность: базовый текст `text-ui` (13px), кнопки `h-8`, строки таблицы 30px. Не увеличивай отступы.
-4. Иконки: `<Icon name="..." />` из набора (`src/atoms/icons.ts`) или `<Icon svg={...} />` из Material Symbols.
-   Свои SVG не рисуй. В `svg` передавай только доверенную строку: она вставляется как HTML.
-5. Подписи по умолчанию на русском, меняются пропсами.
-6. Роутер, запросы и состояние данных — дело приложения: компоненты получают значения и колбэки.
+1. Look for a ready component below first. Write your own only if there is none, in your project, not in `node_modules`.
+2. Colors come from tokens only: `bg-frame bg-surface bg-subtle bg-header bg-hover`, `text-ink text-muted text-primary`,
+   `border-line border-outline`, `bg-{primary,success,warning,danger}-soft`. No hex values or Tailwind palette.
+3. Density: base text is `text-ui` (13px), buttons are `h-8`, table rows are 30px. Do not increase the spacing.
+4. Icons: `<Icon name="..." />` from the set (`src/atoms/icons.ts`) or `<Icon svg={...} />` from Material Symbols.
+   Do not draw your own SVGs. Pass only trusted strings to `svg`: they are inserted as HTML.
+5. Default labels are in English; most can be changed with props.
+6. Routing, requests and data state belong to the app: components receive values and callbacks.
 
-## Компоненты
+## Components
 
-| Нужно | Бери |
+| Need | Use |
 | --- | --- |
-| Каркас приложения | `ConsoleLayout` + `TopBar` (`GlobalSearch`) + `SideNav` |
-| Заголовок страницы, «назад», кнопки справа | `PageHeader` |
-| Кнопки | `Button` (`variant`: filled, outline, text), `IconButton` (обязателен `label`), `SplitButton`, `ButtonGroup`, `RefreshButton`, `TextLink` |
-| Поля | `TextField` (`label`, `help`, `error`, `tall`), `SelectField`, `Select`, `SearchField`, `FilterBar`, `CheckboxField`, `SwitchField`, `Checkbox`, `Switch` |
-| Правка значения на месте | `InlineField` (`onSave` возвращает `false`, если не сохранилось) |
-| Страница создания сущности | `FormPage` |
-| Модальное окно | `Dialog` (`data-autofocus` на поле с начальным фокусом) |
-| Меню | `Menu` + `MenuSection` + `MenuItem` |
-| Таблица | `DataTable` (`columns`, `rows`, `rowKey`; сортировка, выбор, `pageSize`), `Pagination`, `SortHeader`, `useTableSort` |
-| Разделы и свойства | `Tabs`, `Section`, `Panel`, `Card`, `Accordion`, `KeyValueRow` (внутри `<dl>`), `Breadcrumbs`, `FilterPanel` |
-| Метрики | `MetricGrid` + `Metric` |
-| График по времени | `TimeBars` (`series` до пяти рядов, `points`, `formatTime`; `format`, `bytes` для байтов) |
-| Рейтинг, доли | `RankBars` (`rows`: `key`, `label`, `value`, `text`; `max`, например 1 для долей) |
-| Статусы и метки | `Badge` (`tone`) + `StatusDot`, `Tag`, `Chip` |
-| Сообщения и состояния | `Alert`, `Spinner`, `EmptyState` (+ `EmptyArt`), `ProblemScreen` (раздел не работает: шаги и кнопки починки), `Help` |
-| Низкий уровень | `Popover`, `cn` (склейка классов), `rove` (стрелки в списках) |
-| Снимок удалённой страницы с кликами | `RemoteScreen` |
+| App shell | `ConsoleLayout` + `TopBar` (`GlobalSearch`) + `SideNav` |
+| Page title, back link, buttons on the right | `PageHeader` |
+| Buttons | `Button` (`variant`: filled, outline, text), `IconButton` (`label` is required), `SplitButton`, `ButtonGroup`, `RefreshButton`, `TextLink` |
+| Fields | `TextField` (`label`, `help`, `error`, `tall`), `SelectField`, `Select`, `SearchField`, `FilterBar`, `CheckboxField`, `SwitchField`, `Checkbox`, `Switch` |
+| Inline value editing | `InlineField` (`onSave` returns `false` if saving failed) |
+| Entity create page | `FormPage` |
+| Modal | `Dialog` (`data-autofocus` on the field that gets initial focus) |
+| Menu | `Menu` + `MenuSection` + `MenuItem` |
+| Table | `DataTable` (`columns`, `rows`, `rowKey`; sorting, selection, `pageSize`), `Pagination`, `SortHeader`, `useTableSort` |
+| Sections and properties | `Tabs`, `Section`, `Panel`, `Card`, `Accordion`, `KeyValueRow` (inside `<dl>`), `Breadcrumbs`, `FilterPanel` |
+| Metrics | `MetricGrid` + `Metric` |
+| Chart over time | `TimeBars` (`series` up to five, `points`, `formatTime`; `format`, `bytes` for byte values) |
+| Ranking, shares | `RankBars` (`rows`: `key`, `label`, `value`, `text`; `max`, for example 1 for shares) |
+| Statuses and labels | `Badge` (`tone`) + `StatusDot`, `Tag`, `Chip` |
+| Messages and states | `Alert`, `Spinner`, `EmptyState` (+ `EmptyArt`), `ProblemScreen` (section is broken: steps and fix buttons), `Help` |
+| Low level | `Popover`, `cn` (class joining), `rove` (arrow keys in lists) |
+| Clickable snapshot of a remote page | `RemoteScreen` |
 
-## Приёмы
+## Patterns
 
-- Создание — отдельная страница (`FormPage`), главная кнопка слева внизу. «+ Создать» стоит рядом с заголовком списка.
-- Быстрое редактирование не уводит со страницы: `Dialog` или `InlineField`.
-- Пустой список: `EmptyState` с картинкой и главным действием.
-- Разные сущности и разделы разводи по `Tabs`.
+- Creation is a separate page (`FormPage`) with the primary button at the bottom left. "+ Create" sits next to the list title.
+- Quick edits do not leave the page: `Dialog` or `InlineField`.
+- Empty list: `EmptyState` with an illustration and the primary action.
+- Split different entities and sections into `Tabs`.
 
 ```tsx
-<PageHeader title="Профили" actions={<Button variant="text" onClick={create}>Создать</Button>} />
+<PageHeader title="Profiles" actions={<Button variant="text" onClick={create}>Create</Button>} />
 <DataTable
   columns={[
-    { header: "Имя", cell: (p) => p.name, sort: (p) => p.name },
-    { header: "Лимит", cell: (p) => p.limit, sort: (p) => p.limit, numeric: true },
+    { header: "Name", cell: (p) => p.name, sort: (p) => p.name },
+    { header: "Limit", cell: (p) => p.limit, sort: (p) => p.limit, numeric: true },
   ]}
   rows={profiles}
   rowKey={(p) => p.name}

@@ -16,7 +16,7 @@ interface Props {
   className?: string;
 }
 
-/** Выпадающий список в виде поля формы: на всю ширину, подпись на рамке. */
+/** Dropdown styled as a form field: full width, label on the border. */
 export function SelectField({ label, options, value, onChange, help, disabled, className }: Props) {
   const current = options.find((o) => o.value === value);
   return (
@@ -27,7 +27,7 @@ export function SelectField({ label, options, value, onChange, help, disabled, c
           <button
             type="button"
             disabled={disabled}
-            aria-label={`${label}: ${current?.label ?? "не выбрано"}`}
+            aria-label={`${label}: ${current?.label ?? "not selected"}`}
             aria-haspopup="listbox"
             className={cn(
               "border-outline relative flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 text-left disabled:opacity-45",
@@ -59,7 +59,7 @@ export function SelectField({ label, options, value, onChange, help, disabled, c
           </div>
         )}
       </Popover>
-      {/* значок внутри рамки, но вне кнопки: вложенные интерактивные элементы недопустимы */}
+      {/* the icon is inside the border but outside the button: nested interactive elements are not allowed */}
       {help && (
         <span className="absolute top-1/2 right-3 -translate-y-1/2">
           <Help text={help} />

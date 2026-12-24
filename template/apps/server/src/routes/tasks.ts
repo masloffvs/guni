@@ -19,7 +19,7 @@ export const taskRoutes = new Elysia({ prefix: "/tasks" })
     "/:id",
     async ({ params, body }) => {
       const [task] = await db.update(tasks).set(body).where(eq(tasks.id, params.id)).returning();
-      return task ?? status(404, "Задача не найдена");
+      return task ?? status(404, "Task not found");
     },
     { params, body: t.Object({ done: t.Boolean() }) },
   )
@@ -27,7 +27,7 @@ export const taskRoutes = new Elysia({ prefix: "/tasks" })
     "/:id",
     async ({ params }) => {
       const [task] = await db.delete(tasks).where(eq(tasks.id, params.id)).returning();
-      return task ?? status(404, "Задача не найдена");
+      return task ?? status(404, "Task not found");
     },
     { params },
   );

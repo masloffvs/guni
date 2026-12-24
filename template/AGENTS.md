@@ -1,8 +1,8 @@
-# Инструкция для агента
+# Agent guide
 
-- Весь UI собирается из `console-ui`. Перед работой с интерфейсом прочитай `node_modules/console-ui/AGENTS.md`.
-- Не пиши свои кнопки, поля, таблицы и модалки, если такой компонент уже есть в библиотеке.
-- API: Elysia, маршруты в `apps/server/src/routes`, вход проверяется схемами `t`. Запросы с фронтенда только через `apps/web/src/api.ts`.
-- База: Drizzle. Меняешь `schema.ts` → `bun run db:generate`. Применённые миграции не правь.
-- Million: `block()` из `million/react` только для часто обновляемых компонентов с простыми пропсами.
-- Проверка: `bun run typecheck`.
+- The whole UI is built with `console-ui`. Before any interface work, read `node_modules/console-ui/AGENTS.md`.
+- Do not write your own buttons, fields, tables or modals if the library already has the component.
+- API: Elysia, routes in `apps/server/src/routes`, input is validated with `t` schemas. The web app sends requests only through `apps/web/src/api.ts`.
+- Database: Drizzle. After changing `schema.ts`, run `bun run db:generate`. Do not edit applied migrations.
+- Million: use `block()` from `million/react` only for frequently updated components with simple props.
+- Check: `bun run typecheck`.

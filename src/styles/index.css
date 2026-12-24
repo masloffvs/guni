@@ -1,9 +1,9 @@
-/* Точка входа стилей. Приложение: @import "tailwindcss"; @import "console-ui/styles.css"; */
+/* Styles entry point. In the app: @import "tailwindcss"; @import "console-ui/styles.css"; */
 @import "./fonts.css";
 @import "./tokens.css";
 @import "./scrollbar.css";
 
-/* Tailwind не сканирует node_modules, поэтому пакет сам объявляет свои классы */
+/* Tailwind does not scan node_modules, so the package declares its own classes */
 @source "../";
 
 @layer base {

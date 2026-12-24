@@ -5,7 +5,7 @@ export type IconName = keyof typeof icons;
 
 type Props = { className?: string } & ({ name: IconName; svg?: never } | { svg: string; name?: never });
 
-/** Встроенная иконка по имени или своя SVG-строка из доверенного набора. */
+/** A built-in icon by name, or your own SVG string from a trusted set. */
 export function Icon({ name, svg, className = "size-5" }: Props) {
   return (
     <span

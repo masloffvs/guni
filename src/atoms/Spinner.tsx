@@ -1,5 +1,5 @@
-/** `sm` помещается в строку текста и таблицы. */
-export function Spinner({ label = "Загрузка", size = "md" }: { label?: string; size?: "sm" | "md" }) {
+/** `sm` fits in a line of text or a table row. */
+export function Spinner({ label = "Loading", size = "md" }: { label?: string; size?: "sm" | "md" }) {
   return (
     <span
       role="status"

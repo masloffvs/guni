@@ -6,14 +6,14 @@ interface Props {
   brand: ReactNode;
   onToggleNav: () => void;
   menuLabel?: string;
-  /** Элементы после названия, например Picker */
+  /** Elements after the brand, such as a Picker */
   start?: ReactNode;
-  /** Центр шапки, обычно GlobalSearch */
+  /** Center of the top bar, usually GlobalSearch */
   children?: ReactNode;
   actions?: ReactNode;
 }
 
-export function TopBar({ brand, onToggleNav, menuLabel = "Меню", start, children, actions }: Props) {
+export function TopBar({ brand, onToggleNav, menuLabel = "Menu", start, children, actions }: Props) {
   return (
     <header className="flex h-12 shrink-0 items-center gap-3 px-2">
       <IconButton icon={<Icon name="menu" />} label={menuLabel} onClick={onToggleNav} />

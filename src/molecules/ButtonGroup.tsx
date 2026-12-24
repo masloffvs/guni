@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Капсула с набором действий, как «Create new» в BigQuery. */
+/** Pill with a set of actions, like "Create new" in BigQuery. */
 export function ButtonGroup({ label, children }: { label?: string; children: ReactNode }) {
   return (
     <div>

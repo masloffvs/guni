@@ -8,7 +8,7 @@ import { MenuItem } from "./MenuItem";
 export interface SelectOption {
   value: string;
   label: string;
-  /** Нарисовать разделитель перед пунктом */
+  /** Draw a divider before the item */
   divider?: boolean;
 }
 

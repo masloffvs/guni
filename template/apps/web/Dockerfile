@@ -1,4 +1,4 @@
-# Контекст сборки: корень проекта (общий bun.lock)
+# Build context: project root (shared bun.lock)
 FROM oven/bun:1.5.0 AS build
 WORKDIR /app
 COPY package.json bun.lock tsconfig.json ./

@@ -4,13 +4,13 @@ interface Props {
   open: boolean;
   onClose: () => void;
   title: string;
-  /** Кнопки справа от заголовка */
+  /** Buttons to the right of the title */
   actions?: ReactNode;
   footer?: ReactNode;
   children: ReactNode;
 }
 
-/** Модальное окно на нативном dialog: фокус внутри и Esc обеспечивает браузер. Поле с data-autofocus получает фокус при открытии. */
+/** Modal on the native dialog: the browser handles the focus trap and Esc. The field with data-autofocus gets focus on open. */
 export function Dialog({ open, onClose, title, actions, footer, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -20,7 +20,7 @@ export function Dialog({ open, onClose, title, actions, footer, children }: Prop
     if (!el) return;
     if (open && !el.open) {
       el.showModal();
-      // React не ставит атрибут autofocus, а до showModal фокус не принимается
+      // React does not set the autofocus attribute, and focus is not accepted before showModal
       el.querySelector<HTMLElement>("[data-autofocus]")?.focus();
     }
     if (!open && el.open) el.close();

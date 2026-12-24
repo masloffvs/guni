@@ -1,4 +1,4 @@
-/* Единственное место с цветами, радиусами и шрифтом. Компоненты берут только токены. */
+/* The only place with colors, radii and the font. Components use tokens only. */
 @theme {
   --font-sans: "Google Sans Variable", Roboto, "Segoe UI", system-ui, sans-serif;
 
@@ -33,7 +33,7 @@
   --color-danger: #b3261e;
   --color-danger-soft: #fce8e6;
 
-  /* Ряды графиков, порядок не менять: соседние цвета различимы и при дальтонизме */
+  /* Chart series. Keep the order: adjacent colors stay distinguishable with color blindness */
   --color-series-1: #3b53a8;
   --color-series-2: #eb6834;
   --color-series-3: #1baf7a;

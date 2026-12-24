@@ -2,7 +2,7 @@ import index from "./src/index.html";
 
 const api = process.env.API_URL ?? "http://localhost:3001";
 
-/** Браузер ходит только на этот сервер, поэтому CORS не нужен */
+/** The browser only talks to this server, so CORS is not needed */
 async function proxy(req: Request) {
   const { pathname, search } = new URL(req.url);
   const headers = new Headers(req.headers);
@@ -16,7 +16,7 @@ async function proxy(req: Request) {
       decompress: false,
     });
   } catch {
-    return new Response("Сервер API недоступен", { status: 502 });
+    return new Response("API server is unavailable", { status: 502 });
   }
 }
 

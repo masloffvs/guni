@@ -1,65 +1,66 @@
 # console-ui (guni)
 
-Плотный UI-кит в духе Google Cloud Console: React 19, Tailwind 4, Material Symbols, Google Sans.
-Поставляется исходниками TypeScript, отдельной сборки нет.
+Dense UI kit in the style of Google Cloud Console: React 19, Tailwind 4, Material Symbols, Google Sans.
+Shipped as TypeScript sources, with no separate build step.
 
-## Новый проект
+## New project
 
 ```sh
-bun add -g github:masloffvs/guni   # один раз; повторить, чтобы обновить шаблон
+bun add -g github:masloffvs/guni   # once; repeat to update the template
 console-ui my-app
 cd my-app
 bun run up
 ```
 
-Без установки генератора: скачай [готовый архив](https://github.com/masloffvs/guni/releases/latest/download/guni-starter.zip),
-распакуй, скопируй `.env.example` в `.env`, поменяй в нём пароль и запусти `docker compose up -d --build`.
+Opens at http://localhost:3000. Requires Bun and a running Docker. The folder must be empty; use `.` for the current one.
 
-Откроется на http://localhost:3000. Нужны Bun и запущенный Docker. Папка должна быть пустой, вместо имени можно указать `.`.
+Without the generator: download the [ready-made archive](https://github.com/masloffvs/guni/releases/latest/download/guni-starter.zip),
+unpack it, copy `.env.example` to `.env`, change the password there and run `docker compose up -d --build`.
 
-Встроенный `bun init` сторонние шаблоны не принимает, а `bun create masloffvs/guni` скопирует саму библиотеку.
-Без установки: `bunx github:masloffvs/guni my-app`. В Bun 1.5.0 на Windows `bunx` может падать с `EBUSY` на любом пакете, тогда ставь через `bun add -g`.
+The built-in `bun init` does not accept third-party templates, and `bun create masloffvs/guni` would copy the library itself.
+Without a global install: `bunx github:masloffvs/guni my-app`. In Bun 1.5.0 on Windows `bunx` may fail with `EBUSY`
+for any package; use `bun add -g` in that case.
 
-| Что внутри | Стек |
+| What's inside | Stack |
 | --- | --- |
 | `apps/web` | React 19, Million, Tailwind 4, console-ui |
-| `apps/server` | Elysia, Drizzle, миграции при старте |
-| `compose.yaml` | отдельные контейнеры `web`, `server`, `postgres` |
+| `apps/server` | Elysia, Drizzle, migrations on startup |
+| `compose.yaml` | separate `web`, `server` and `postgres` containers |
 
-| Команда | Что делает |
+| Command | What it does |
 | --- | --- |
-| `bun run up` / `bun run down` | поднять всё в Docker / остановить |
-| `bun dev` | Postgres в Docker, сервер и фронтенд локально с hot reload |
-| `bun run db:generate` | создать миграцию после правки `schema.ts` |
-| `bun run typecheck` | проверить типы |
+| `bun run up` / `bun run down` | start everything in Docker / stop it |
+| `bun dev` | Postgres in Docker, server and web app run locally with hot reload |
+| `bun run db:generate` | create a migration after editing `schema.ts` |
+| `bun run typecheck` | check types |
 
-Порты и пароль базы лежат в `.env`, пароль генерируется при создании. С `--no-install` зависимости не ставятся.
-Шаблон лежит в `template/`, генератор в `bin/create.ts`.
+Ports and the database password live in `.env`; the password is generated on creation. `--no-install` skips dependencies.
+The template is in `template/`, the generator is `bin/create.ts`.
 
-## Установка в готовый проект
+## Adding to an existing project
 
 ```sh
 bun add github:masloffvs/guni
 bun add react react-dom tailwindcss
 ```
 
-Репозиторий называется `guni`, а пакет — `console-ui`: под этим именем он и импортируется.
-Обновить: `bun update console-ui`.
+The repository is called `guni`, but the package is `console-ui`: that is the name you import.
+To update: `bun update console-ui`.
 
-В главный CSS приложения:
+In the app's main CSS:
 
 ```css
 @import "tailwindcss";
 @import "console-ui/styles.css";
 ```
 
-Tailwind подключается обычным плагином сборщика:
+Tailwind is connected with the usual bundler plugin:
 
-| Сборщик | Что сделать |
+| Bundler | What to do |
 | --- | --- |
-| Bun | `bun add -d bun-plugin-tailwind`, затем `[serve.static] plugins = ["bun-plugin-tailwind"]` в `bunfig.toml` |
-| Vite | `bun add -d @tailwindcss/vite` и `tailwindcss()` в `plugins` |
-| Next.js | `transpilePackages: ["console-ui"]`; компоненты с состоянием импортировать из клиентских компонентов |
+| Bun | `bun add -d bun-plugin-tailwind`, then `[serve.static] plugins = ["bun-plugin-tailwind"]` in `bunfig.toml` |
+| Vite | `bun add -d @tailwindcss/vite` and `tailwindcss()` in `plugins` |
+| Next.js | `transpilePackages: ["console-ui"]`; import stateful components from client components |
 
 ```tsx
 import { Button, Icon } from "console-ui";
@@ -67,28 +68,28 @@ import { Button, Icon } from "console-ui";
 export const App = () => (
   <Button variant="filled">
     <Icon name="add" className="size-4" />
-    Создать
+    Create
   </Button>
 );
 ```
 
-## Что сказать агенту
+## What to tell your agent
 
-Добавь в `CLAUDE.md` или `AGENTS.md` своего проекта:
+Add this to your project's `CLAUDE.md` or `AGENTS.md`:
 
 ```md
-## Интерфейс
-Весь UI собирается из библиотеки `console-ui` (github:masloffvs/guni).
-Перед любой работой с интерфейсом прочитай `node_modules/console-ui/AGENTS.md` и следуй ему.
-Не пиши свои кнопки, поля, таблицы и модалки, если такой компонент уже есть в библиотеке.
+## Interface
+The whole UI is built with the `console-ui` library (github:masloffvs/guni).
+Before any interface work, read `node_modules/console-ui/AGENTS.md` and follow it.
+Do not write your own buttons, fields, tables or modals if the library already has the component.
 ```
 
-Для разовой задачи достаточно фразы: «Собери интерфейс на console-ui, сначала прочитай
-`node_modules/console-ui/AGENTS.md`».
+For a one-off task a single phrase is enough: "Build the interface with console-ui, read
+`node_modules/console-ui/AGENTS.md` first".
 
-## Тема
+## Theme
 
-Цвета и размеры текста лежат в `src/styles/tokens.css`. Нужные переопредели после импорта:
+Colors and text sizes are in `src/styles/tokens.css`. Override what you need after the import:
 
 ```css
 @theme {
@@ -96,16 +97,16 @@ export const App = () => (
 }
 ```
 
-## Разработка
+## Development
 
-`bun install`, `bun run lint`, `bun run typecheck`. Новая иконка: впиши имя в `scripts/icons.ts` и запусти `bun run icons`.
+`bun install`, `bun run lint`, `bun run typecheck`. New icon: add its name to `scripts/icons.ts` and run `bun run icons`.
 
-`Metric` обёрнут в `block()` из `million/react`. Million 3.x давно не обновлялся и не знает типов React 19:
-если после обновления React что-то сломается, убери обёртку в `src/molecules/Metric.tsx`.
+`Metric` is wrapped in `block()` from `million/react`. Million 3.x has not been updated for a long time and does not know
+React 19 types: if something breaks after a React update, remove the wrapper in `src/molecules/Metric.tsx`.
 
-GitHub Actions на каждый пуш и PR запускает линтер, проверяет типы и поднимает стартер в Docker.
-После пуша в `main` проверенный архив `guni-starter.zip` выходит новым релизом.
+On every push and PR, GitHub Actions runs the linter, checks types and starts the starter in Docker.
+After a push to `main` the verified `guni-starter.zip` is published as a new release.
 
-## Лицензии
+## Licenses
 
-Google Sans — SIL OFL 1.1 (`src/fonts/LICENSE`). Material Symbols — Apache-2.0.
+Google Sans: SIL OFL 1.1 (`src/fonts/LICENSE`). Material Symbols: Apache-2.0.

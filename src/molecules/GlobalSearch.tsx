@@ -9,8 +9,8 @@ interface Props {
   submitLabel?: string;
 }
 
-/** Поиск в шапке: «/» ставит фокус, Enter открывает первое совпадение. */
-export function GlobalSearch({ options, onSelect, label = "Поиск", placeholder = "Поиск (/)", submitLabel = "Найти" }: Props) {
+/** Search in the top bar: "/" focuses it, Enter opens the first match. */
+export function GlobalSearch({ options, onSelect, label = "Search", placeholder = "Search (/)", submitLabel = "Search" }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
 

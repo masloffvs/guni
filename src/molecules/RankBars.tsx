@@ -4,12 +4,12 @@ export interface Rank {
   key: string;
   label: ReactNode;
   value: number;
-  /** Подпись справа, по умолчанию само число. */
+  /** Text on the right, the number itself by default. */
   text?: string;
 }
 
-/** Список с полосками: кто больше. Числа подписаны, поэтому цвет один. */
-export function RankBars({ title, rows, max, emptyText = "Пока пусто" }: { title: string; rows: Rank[]; max?: number; emptyText?: string }) {
+/** Ranked list with bars. Values are labelled, so one color is enough. */
+export function RankBars({ title, rows, max, emptyText = "Nothing here yet" }: { title: string; rows: Rank[]; max?: number; emptyText?: string }) {
   const titleId = useId();
   const top = max ?? Math.max(1e-9, ...rows.map((r) => r.value));
   return (

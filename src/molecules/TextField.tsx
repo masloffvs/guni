@@ -7,13 +7,13 @@ type Props = ComponentProps<"input"> & {
   icon?: ReactNode;
   trailing?: ReactNode;
   error?: string;
-  /** Подсказка за значком «?» */
+  /** Hint behind the "?" icon */
   help?: string;
-  /** Высокое поле для страниц создания */
+  /** Tall field for create pages */
   tall?: boolean;
 };
 
-/** Поле с плавающей подписью на рамке. Фон подписи берётся из --field-bg. */
+/** Field with a floating label on the border. The label background comes from --field-bg. */
 export function TextField({ label, icon, trailing, error, help, tall, className, id, ...props }: Props) {
   const auto = useId();
   const inputId = id ?? auto;

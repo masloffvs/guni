@@ -4,7 +4,7 @@ import { Breadcrumbs, type Crumb } from "../molecules";
 
 interface Props {
   title: string;
-  /** Ссылка на уровень выше: стрелка слева от крупного заголовка */
+  /** Link one level up: an arrow to the left of the large title */
   back?: string;
   crumbs?: Crumb[];
   status?: ReactNode;
@@ -15,7 +15,7 @@ export function PageHeader({ title, back, crumbs, status, actions }: Props) {
   return (
     <div className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-4 px-6 py-1.5">
       {back && (
-        <a href={back} aria-label="Назад" className="text-primary hover:bg-hover -ml-2 grid size-8 place-items-center rounded-full">
+        <a href={back} aria-label="Back" className="text-primary hover:bg-hover -ml-2 grid size-8 place-items-center rounded-full">
           <Icon name="arrowBack" />
         </a>
       )}

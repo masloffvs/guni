@@ -12,8 +12,8 @@ interface Props {
 }
 
 /**
- * Всплывающая панель на нативном popover: верхний слой, закрытие по Esc и клику мимо
- * браузер делает сам. Здесь только позиция у кнопки.
+ * Popup panel on the native popover: the browser handles the top layer and closing
+ * on Esc or an outside click. This component only positions it next to the button.
  */
 export function Popover({ trigger, children, align = "start", onOpen, className }: Props) {
   const id = useId();
@@ -44,7 +44,7 @@ export function Popover({ trigger, children, align = "start", onOpen, className 
       removeEventListener("resize", place);
       removeEventListener("scroll", place, true);
     };
-    // Нужен только момент открытия: place и onOpen новые на каждом рендере
+    // Only the moment of opening matters: place and onOpen are new on every render
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -59,7 +59,7 @@ export function Popover({ trigger, children, align = "start", onOpen, className 
         className={cn("bg-frame text-ink shadow-popup fixed inset-auto m-0 max-h-[min(24rem,80vh)] overflow-auto rounded-xl border-0 p-0", className)}
       >
         {
-          // ref читается только при вызове close, а не при рендере
+          // The ref is read only when close is called, not during render
           // oxlint-disable-next-line react/refs
           open && children(() => panel.current?.hidePopover())
         }

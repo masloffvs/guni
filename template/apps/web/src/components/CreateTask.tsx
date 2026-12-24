@@ -25,16 +25,16 @@ export function CreateTask({ open, onClose, onCreate }: Props) {
     <Dialog
       open={open}
       onClose={onClose}
-      title="Новая задача"
+      title="New task"
       footer={
         <>
-          <Button variant="text" onClick={onClose}>Отмена</Button>
-          <Button variant="filled" disabled={!title.trim() || pending} onClick={submit}>Создать</Button>
+          <Button variant="text" onClick={onClose}>Cancel</Button>
+          <Button variant="filled" disabled={!title.trim() || pending} onClick={submit}>Create</Button>
         </>
       }
     >
       <TextField
-        label="Название"
+        label="Title"
         maxLength={200}
         data-autofocus
         value={title}

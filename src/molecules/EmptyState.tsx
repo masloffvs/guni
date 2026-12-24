@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 interface Props {
   title: string;
   children?: ReactNode;
-  /** Иллюстрация над заголовком */
+  /** Illustration above the title */
   art?: ReactNode;
-  /** Кнопки под текстом: главное действие первым */
+  /** Buttons below the text, primary action first */
   actions?: ReactNode;
 }
 

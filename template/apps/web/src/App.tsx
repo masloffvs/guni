@@ -13,20 +13,20 @@ export function App() {
       header={(toggle) => <TopBar brand="__NAME__" onToggleNav={toggle} />}
       nav={(collapsed, toggle) => (
         <SideNav
-          title="Разделы"
+          title="Sections"
           icon={<Icon name="dashboard" />}
-          items={[{ href: "/", label: "Задачи", icon: <Icon name="table" />, active: true }]}
+          items={[{ href: "/", label: "Tasks", icon: <Icon name="table" />, active: true }]}
           collapsed={collapsed}
           onToggle={toggle}
         />
       )}
     >
       <PageHeader
-        title="Задачи"
+        title="Tasks"
         actions={
           <Button variant="text" onClick={() => setCreating(true)}>
             <Icon name="add" className="size-4" />
-            Создать
+            Create
           </Button>
         }
       />
@@ -34,20 +34,20 @@ export function App() {
       {!tasks && !error && <Spinner />}
       {tasks && (
         <div className="flex flex-col gap-3">
-          {/* Metric обёрнут в block() из Million */}
+          {/* Metric is wrapped in Million's block() */}
           <MetricGrid>
-            <Metric label="Всего" value={tasks.length} />
-            <Metric label="Готово" value={done} />
+            <Metric label="Total" value={tasks.length} />
+            <Metric label="Done" value={done} />
           </MetricGrid>
           <DataTable
             rows={tasks}
             rowKey={(t) => t.id}
-            emptyText="Задач пока нет"
+            emptyText="No tasks yet"
             columns={[
-              { header: "Готово", cell: (t) => <Checkbox aria-label={`Готово: ${t.title}`} checked={t.done} onChange={(e) => setDone(t.id, e.target.checked)} /> },
-              { header: "Название", cell: (t) => t.title, sort: (t) => t.title },
-              { header: "Создана", cell: (t) => new Date(t.createdAt).toLocaleString("ru"), sort: (t) => new Date(t.createdAt).getTime() },
-              { header: "Действия", cell: (t) => <IconButton icon={<Icon name="delete" />} label={`Удалить: ${t.title}`} onClick={() => remove(t.id)} /> },
+              { header: "Done", cell: (t) => <Checkbox aria-label={`Done: ${t.title}`} checked={t.done} onChange={(e) => setDone(t.id, e.target.checked)} /> },
+              { header: "Title", cell: (t) => t.title, sort: (t) => t.title },
+              { header: "Created", cell: (t) => new Date(t.createdAt).toLocaleString(), sort: (t) => new Date(t.createdAt).getTime() },
+              { header: "Actions", cell: (t) => <IconButton icon={<Icon name="delete" />} label={`Delete: ${t.title}`} onClick={() => remove(t.id)} /> },
             ]}
           />
         </div>

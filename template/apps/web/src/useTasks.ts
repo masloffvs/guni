@@ -8,13 +8,13 @@ export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>();
   const [error, setError] = useState<string>();
 
-  /** Выполняет запрос и перечитывает список. false, если что-то не удалось. */
+  /** Runs a request and reloads the list. Returns false if anything failed. */
   const run = useCallback(async (request?: Promise<{ error: unknown }>) => {
     const changed = await request;
     const list = await load();
     if (list.data) setTasks(list.data);
     const failed = Boolean(changed?.error || list.error);
-    setError(failed ? "Запрос не выполнен. Проверь, что сервер API запущен." : undefined);
+    setError(failed ? "Request failed. Check that the API server is running." : undefined);
     return !failed;
   }, []);
 

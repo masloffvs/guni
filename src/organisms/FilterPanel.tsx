@@ -18,7 +18,7 @@ interface Props {
   clearLabel?: string;
 }
 
-export function FilterPanel({ groups, value, onChange, title = "Фильтры", clearLabel = "Сбросить" }: Props) {
+export function FilterPanel({ groups, value, onChange, title = "Filters", clearLabel = "Clear" }: Props) {
   const toggle = (group: string, option: string, on: boolean) => {
     const rest = (value[group] ?? []).filter((o) => o !== option);
     onChange({ ...value, [group]: on ? [...rest, option] : rest });
