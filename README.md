@@ -25,7 +25,8 @@ for any package; use `bun add -g` in that case.
 | --- | --- |
 | `apps/web` | React 19, Million, Tailwind 4, console-ui |
 | `apps/server` | Elysia, Drizzle, migrations on startup |
-| `compose.yaml` | separate `web`, `server` and `postgres` containers |
+| `gateway` | OpenResty: single entry point, `/api/*` goes to the server, the rest to the web app |
+| `compose.yaml` | separate `gateway`, `web`, `server` and `postgres` containers |
 
 | Command | What it does |
 | --- | --- |

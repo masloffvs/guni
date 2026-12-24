@@ -4,6 +4,7 @@
 | --- | --- |
 | `apps/web` | React 19, Million, Tailwind 4, console-ui |
 | `apps/server` | Elysia, Drizzle, Postgres |
+| `gateway` | OpenResty: `/api/*` goes to the server, everything else to the web app |
 
 ## Running
 
@@ -11,6 +12,7 @@ Everything in Docker: `bun run up`, then open http://localhost:3000. Stop with `
 
 Development: `bun dev`. Postgres starts in Docker, the server and the web app run locally with hot reload.
 If the containers from `bun run up` are running, stop them first: the ports are the same.
+The gateway is not used here: the web dev server forwards `/api/*` itself.
 
 Ports and the database password live in `.env` (not committed). If the file is missing, copy `.env.example` to `.env`
 and change the password before the first start.
@@ -25,6 +27,12 @@ Browse the data: `bun run db:studio`.
 
 Routes live in `apps/server/src/routes` and are registered in `app.ts`. The web app calls them through Eden
 (`apps/web/src/api.ts`) with types taken straight from the server, so there is nothing to generate.
-The browser calls `/api/*` on the web app, which proxies the request to the server, so CORS is not needed.
+Both are served from one address, so CORS is not needed.
+
+## Gateway
+
+In Docker only OpenResty is reachable from the host; `web` and `server` are visible only inside the Compose network.
+Routing is in `gateway/nginx.conf`. After editing it: `docker compose restart gateway`.
+If you put another proxy or a load balancer in front, configure `real_ip` there, otherwise the server sees the proxy's IP.
 
 The template has no authentication: add it before exposing the app publicly.
