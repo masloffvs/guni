@@ -7,7 +7,8 @@
     ".": "./src/index.ts",
     "./styles.css": "./src/styles/index.css"
   },
-  "files": ["src", "AGENTS.md"],
+  "bin": "./bin/create.ts",
+  "files": ["src", "bin", "template", "AGENTS.md"],
   "sideEffects": ["*.css"],
   "scripts": {
     "icons": "bun scripts/icons.ts",

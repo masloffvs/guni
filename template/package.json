@@ -1,0 +1,14 @@
+{
+  "name": "__NAME__",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "docker compose up -d --wait postgres && bun run --parallel --filter './apps/*' dev",
+    "typecheck": "bun run --filter './apps/*' typecheck",
+    "db:generate": "bun run --filter @app/server db:generate",
+    "db:studio": "bun run --filter @app/server db:studio",
+    "up": "docker compose up -d --build --wait",
+    "down": "docker compose down"
+  }
+}

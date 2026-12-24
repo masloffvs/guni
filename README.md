@@ -3,7 +3,35 @@
 Плотный UI-кит в духе Google Cloud Console: React 19, Tailwind 4, Material Symbols, Google Sans.
 Поставляется исходниками TypeScript, отдельной сборки нет.
 
-## Установка
+## Новый проект
+
+```sh
+bunx github:masloffvs/guni my-app
+cd my-app
+bun run up
+```
+
+Откроется на http://localhost:3000. Нужны Bun и запущенный Docker. Папка должна быть пустой, вместо имени можно указать `.`.
+
+Именно `bunx`: встроенный `bun init` сторонние шаблоны не принимает, а `bun create masloffvs/guni` скопирует саму библиотеку.
+
+| Что внутри | Стек |
+| --- | --- |
+| `apps/web` | React 19, Million, Tailwind 4, console-ui |
+| `apps/server` | Elysia, Drizzle, миграции при старте |
+| `compose.yaml` | отдельные контейнеры `web`, `server`, `postgres` |
+
+| Команда | Что делает |
+| --- | --- |
+| `bun run up` / `bun run down` | поднять всё в Docker / остановить |
+| `bun dev` | Postgres в Docker, сервер и фронтенд локально с hot reload |
+| `bun run db:generate` | создать миграцию после правки `schema.ts` |
+| `bun run typecheck` | проверить типы |
+
+Порты и пароль базы лежат в `.env`, пароль генерируется при создании. С `--no-install` зависимости не ставятся.
+Шаблон лежит в `template/`, генератор в `bin/create.ts`.
+
+## Установка в готовый проект
 
 ```sh
 bun add github:masloffvs/guni
