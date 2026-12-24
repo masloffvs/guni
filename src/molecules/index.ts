@@ -16,6 +16,7 @@ export * from "./SwitchField";
 export * from "./TextField";
 export * from "./Accordion";
 export * from "./Menu";
+export * from "./RankBars";
 export * from "./MenuItem";
 export * from "./MenuSection";
 export * from "./Select";

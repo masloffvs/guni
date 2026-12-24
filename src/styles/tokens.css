@@ -33,6 +33,13 @@
   --color-danger: #b3261e;
   --color-danger-soft: #fce8e6;
 
+  /* Ряды графиков, порядок не менять: соседние цвета различимы и при дальтонизме */
+  --color-series-1: #3b53a8;
+  --color-series-2: #eb6834;
+  --color-series-3: #1baf7a;
+  --color-series-4: #eda100;
+  --color-series-5: #e87ba4;
+
   --color-scroll: #c3c9da;
   --color-scroll-hover: #9aa2bb;
 }
