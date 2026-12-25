@@ -10,6 +10,8 @@ export interface SelectOption {
   label: string;
   /** Draw a divider before the item */
   divider?: boolean;
+  /** Shown after the label, for example a status icon */
+  trailing?: ReactNode;
 }
 
 interface Props {
@@ -49,6 +51,7 @@ export function Select({ label, options, value, onChange, placeholder = label, i
               <MenuItem
                 role="option"
                 checked={o.value === value}
+                trailing={o.trailing}
                 onClick={() => {
                   close();
                   onChange(o.value);

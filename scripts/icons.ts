@@ -9,6 +9,7 @@ const icons: Record<string, string> = {
   edit: "edit",
   delete: "delete",
   check: "check",
+  checkCircle: "check_circle-fill",
   chevron: "chevron_right",
   chevronLeft: "chevron_left",
   close: "close",
@@ -36,6 +37,7 @@ const icons: Record<string, string> = {
   panelOpen: "left_panel_open",
   refresh: "refresh",
   search: "search",
+  sensors: "sensors",
   settings: "settings",
   warning: "warning",
 };
