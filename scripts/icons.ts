@@ -40,6 +40,23 @@ const icons: Record<string, string> = {
   sensors: "sensors",
   settings: "settings",
   warning: "warning",
+  agent: "smart_toy",
+  journal: "receipt_long",
+  key: "key",
+  web: "web",
+  proxy: "lan",
+  nodes: "dns",
+  containers: "deployed_code",
+  load: "speed",
+  savings: "savings",
+  logs: "article",
+  globe: "public",
+  accounts: "contacts",
+  queue: "list_alt",
+  trend: "trending_up",
+  check2: "fact_check",
+  power: "power",
+  database: "database",
 };
 
 const lines = await Promise.all(

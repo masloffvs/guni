@@ -21,9 +21,9 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 
 | Need | Use |
 | --- | --- |
-| App shell | `AppShell` (`name`, `nav`, `path`, `navigate`; without `navigate` for a hash router): top bar, menu, theme and links with any router. Only for a non-standard frame: `ConsoleLayout` + `TopBar` (`GlobalSearch`) + `SideNav` |
+| App shell | `AppShell` (`name`, `nav` or `sections` for two levels, `path`, `navigate`; without `navigate` for a hash router): top bar, menu, theme and links with any router. The hamburger drawer behind `sections` is `NavDrawer`. Only for a non-standard frame: `ConsoleLayout` + `TopBar` (`GlobalSearch`) + `SideNav` |
 | Page title, back link, buttons on the right | `PageHeader` |
-| Buttons | `Button` (`variant`: filled, outline, text), `IconButton` (`label` is required), `SplitButton`, `ButtonGroup`, `RefreshButton`, `TextLink` |
+| Buttons | `Button` (`variant`: filled, outline, text; danger only for irreversible actions), `IconButton` (`label` is required), `SplitButton`, `ButtonGroup`, `RefreshButton`, `TextLink` |
 | Fields | `TextField` (`label`, `help`, `error`, `tall`), `SelectField`, `Select`, `SearchField`, `FilterBar`, `CheckboxField`, `SwitchField`, `Checkbox`, `Switch` |
 | Inline value editing | `InlineField` (`onSave` returns `false` if saving failed) |
 | Entity create page | `FormPage` |

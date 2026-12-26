@@ -22,11 +22,11 @@ export function SideNav({ title, icon, items, collapsed, onToggle, footer, expan
   const id = useId();
   return (
     <nav aria-label={title} className={cn("flex shrink-0 flex-col gap-0.5 overflow-y-auto pb-2 max-sm:w-12", collapsed ? "w-12" : "w-52")}>
-      <div className="flex h-11 shrink-0 items-center gap-2 pr-2 pl-4">
+      <div className="flex h-12 shrink-0 items-center gap-2 pr-2 pl-4">
         {!collapsed && (
-          <div className="flex min-w-0 flex-1 items-center gap-2 max-sm:hidden">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 max-sm:hidden">
             {icon}
-            <span className="truncate text-[0.9375rem]">{title}</span>
+            <span className="truncate text-[1.0625rem]">{title}</span>
           </div>
         )}
         <IconButton icon={<Icon name={collapsed ? "panelOpen" : "panelClose"} />} label={collapsed ? (expandLabel ?? t.expandMenu) : (collapseLabel ?? t.collapseMenu)} onClick={onToggle} className="max-sm:hidden" />

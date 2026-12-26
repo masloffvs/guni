@@ -5,6 +5,8 @@ const variants = {
   filled: "bg-action text-white hover:bg-action-hover",
   outline: "border border-outline bg-surface text-primary hover:bg-hover",
   text: "text-primary hover:bg-hover",
+  // for irreversible actions: the dark theme's danger is light, so its label is dark
+  danger: "bg-danger text-[light-dark(white,#2b0b09)] hover:brightness-110",
 };
 
 export type ButtonProps = ComponentProps<"button"> & { variant?: keyof typeof variants };

@@ -22,9 +22,11 @@ interface Props {
   placeholder?: string;
   icon?: ReactNode;
   className?: string;
+  /** "picker" is the project switch in the top bar: taller, neutral text, no arrow */
+  variant?: "filter" | "picker";
 }
 
-export function Select({ label, options, value, onChange, placeholder = label, icon, className }: Props) {
+export function Select({ label, options, value, onChange, placeholder = label, icon, className, variant = "filter" }: Props) {
   const current = options.find((o) => o.value === value);
   return (
     <Popover
@@ -34,12 +36,16 @@ export function Select({ label, options, value, onChange, placeholder = label, i
           type="button"
           aria-label={`${label}: ${current?.label ?? placeholder}`}
           aria-haspopup="listbox"
-          className={cn("border-outline hover:bg-hover text-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border pr-2 pl-3.5 font-medium whitespace-nowrap", className)}
+          className={cn(
+            "border-outline hover:bg-hover inline-flex cursor-pointer items-center rounded-full border font-medium whitespace-nowrap",
+            variant === "picker" ? "h-9 gap-2 px-4" : "text-primary h-8 gap-1.5 pr-2 pl-3.5",
+            className,
+          )}
           {...props}
         >
           {icon}
           <span className="max-w-48 truncate">{current?.label ?? placeholder}</span>
-          <Icon name="dropdown" />
+          {variant === "filter" && <Icon name="dropdown" />}
         </button>
       )}
     >

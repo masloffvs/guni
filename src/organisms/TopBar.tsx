@@ -17,9 +17,9 @@ interface Props {
 export function TopBar({ brand, onToggleNav, menuLabel, start, children, actions }: Props) {
   const t = useMessages();
   return (
-    <header className="flex h-12 shrink-0 items-center gap-3 px-2">
-      <IconButton icon={<Icon name="menu" />} label={menuLabel ?? t.menu} onClick={onToggleNav} />
-      <span className="text-lg font-medium whitespace-nowrap max-md:hidden">{brand}</span>
+    <header className="flex h-14 shrink-0 items-center gap-3 px-2">
+      <IconButton icon={<Icon name="menu" />} label={menuLabel ?? t.menu} onClick={onToggleNav} className="text-ink size-10" />
+      <span className="mr-2 text-xl font-medium whitespace-nowrap max-md:hidden">{brand}</span>
       <div className="max-sm:hidden">{start}</div>
       <div className="flex min-w-0 flex-1 justify-center">{children}</div>
       {actions}

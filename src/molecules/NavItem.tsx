@@ -17,7 +17,7 @@ export function NavItem({ href, icon, label, active, collapsed }: NavEntry & { c
       aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative isolate mr-2 flex h-8 shrink-0 items-center gap-3 rounded-r-lg pr-2 pl-4",
+        "relative isolate mr-2 flex h-9 shrink-0 items-center gap-3 rounded-r-lg pr-2 pl-4",
         active ? "font-medium" : "hover:bg-hover",
       )}
     >

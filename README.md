@@ -162,6 +162,23 @@ To highlight an item for pages outside its path, set `active` on it.
 
 Plain `<a href>` links inside open without a page reload. Add `rel="external"` to links to files or the API.
 
+With many pages, pass `sections` instead of `nav`. The hamburger button (or the "." key) then opens a drawer with all
+areas and flyouts of their pages, and the side menu shows the pages of the current area:
+
+```tsx
+<AppShell
+  name="My project"
+  sections={[
+    { id: "work", label: "Work", icon: "table", pages: [{ href: "/tasks", label: "Tasks", icon: "table" }] },
+    { id: "admin", label: "Admin", icon: "settings", separated: true, pages: [{ href: "/settings", label: "Settings", icon: "settings" }] },
+  ]}
+  path={pathname}
+  navigate={(href) => router.history.push(href)}
+>
+  <Outlet />
+</AppShell>
+```
+
 ## Animation
 
 [Motion](https://motion.dev) (formerly Framer Motion) is built in: the menu highlight slides, `Reveal` shows and hides

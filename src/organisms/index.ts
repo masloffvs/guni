@@ -4,6 +4,7 @@ export * from "./RefreshButton";
 export * from "./Section";
 export * from "./TimeBars";
 export * from "./SideNav";
+export * from "./NavDrawer";
 export * from "./TopBar";
 export * from "./Dialog";
 export * from "./FilterPanel";
