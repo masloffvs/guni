@@ -57,6 +57,10 @@ const icons: Record<string, string> = {
   check2: "fact_check",
   power: "power",
   database: "database",
+  doc: "article",
+  gift: "redeem",
+  info: "info",
+  school: "school",
 };
 
 const lines = await Promise.all(

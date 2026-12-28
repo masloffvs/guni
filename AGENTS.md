@@ -28,6 +28,10 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 | Inline value editing | `InlineField` (`onSave` returns `false` if saving failed) |
 | Entity create page | `FormPage` |
 | Modal | `Dialog` (`data-autofocus` on the field that gets initial focus) |
+| Sheet from the right | `Drawer` (`title`, `footer` stays at the bottom, `wide`): settings and enabling something without leaving the page |
+| Tutorial or help beside the page | `SidePanel` (`overline`, `title`, `icon`, `storageKey`) in `AppShell aside` + `DocList` (links with a kind and a description). Not modal: the page stays usable |
+| Offer, announcement above the top bar | `OfferBar` (`action`, `onDismiss`) in `AppShell banner` |
+| Resizable panels | `Tiles` (`tiles` with `size`, `min`, `max`, `collapsible`; `storageKey`): filters beside results. A single border: `ResizeHandle` |
 | Menu | `Menu` + `MenuSection` + `MenuItem` |
 | Table | `DataTable` (`columns`, `rows`, `rowKey`; sorting, selection, `pageSize`), `Pagination`, `SortHeader`, `useTableSort` |
 | Sections and properties | `Tabs`, `Section`, `Panel`, `Card`, `Accordion`, `KeyValueRow` (inside `<dl>`), `Breadcrumbs`, `FilterPanel` |
@@ -39,7 +43,7 @@ do not use deep paths. For exact props see `src/<layer>/<Name>.tsx` next to this
 | Show and hide with animation | `Reveal` (`show`); anything else: `motion/react` |
 | Theme | `ThemeSwitch` (already in `AppShell`), `useTheme` (`theme`, `setTheme`), `themes` |
 | Languages | App with its own texts: `createI18n` (returns `Provider`, `useLanguage`, `useTexts`). Built-in labels only: `I18nProvider` (`locale`, `messages`), `useLocale`, `useMessages`, `locales` |
-| Low level | `Popover`, `cn` (class joining), `rove` (arrow keys in lists) |
+| Low level | `Popover`, `cn` (class joining), `rove` (arrow keys in lists), `useStored` (state in localStorage) |
 | Clickable snapshot of a remote page | `RemoteScreen` |
 
 ## Patterns

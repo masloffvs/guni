@@ -6,3 +6,4 @@ export * from "./lib/cn";
 export * from "./lib/rove";
 export * from "./lib/useTheme";
 export * from "./i18n";
+export * from "./lib/useStored";

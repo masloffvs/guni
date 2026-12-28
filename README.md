@@ -179,6 +179,35 @@ areas and flyouts of their pages, and the side menu shows the pages of the curre
 </AppShell>
 ```
 
+## Offers, tutorials, drawers and resizable panels
+
+```tsx
+const [offer, setOffer] = useStored("offer:trial", true);
+const [help, setHelp] = useState(false);
+
+<AppShell
+  name="My project"
+  path={pathname}
+  banner={offer && <OfferBar onDismiss={() => setOffer(false)} action={<Button variant="filled">Start free</Button>}>…</OfferBar>}
+  aside={
+    <SidePanel open={help} onClose={() => setHelp(false)} overline="Learn" title="Tutorial" icon="school" storageKey="help">
+      <DocList title="Recommended for you" items={[{ href: "/docs/start", title: "Quickstart", badge: "Help document" }]} />
+    </SidePanel>
+  }
+>
+  <Tiles
+    storageKey="assets"
+    className="flex-1"
+    tiles={[
+      { id: "filters", title: "Filter results", size: 280, collapsible: true, content: <Filters /> },
+      { id: "results", content: <Results /> },
+    ]}
+  />
+</AppShell>
+```
+
+`Drawer` is the modal sheet from the right: `open`, `onClose`, `title` and a `footer` that stays at the bottom.
+
 ## Animation
 
 [Motion](https://motion.dev) (formerly Framer Motion) is built in: the menu highlight slides, `Reveal` shows and hides

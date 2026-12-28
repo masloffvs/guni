@@ -50,6 +50,10 @@ interface Props {
   /** Right side of the top bar, before the theme switch */
   actions?: ReactNode;
   navFooter?: ReactNode;
+  /** Offers and announcements above the top bar, usually `OfferBar` */
+  banner?: ReactNode;
+  /** Panel right of the page, usually `SidePanel` with a tutorial */
+  aside?: ReactNode;
   children: ReactNode;
 }
 
@@ -76,7 +80,7 @@ function internalHref(e: MouseEvent) {
  * Ready-made app frame: top bar, side menu, theme switch and navigation. Works with any router:
  * plain `<a href>` links inside open without a page reload. Mark links to files or the API with `rel="external"`.
  */
-export function AppShell({ name, nav = [], sections, path, navigate, navTitle, navIcon = "dashboard", start, search, actions, navFooter, children }: Props) {
+export function AppShell({ name, nav = [], sections, path, navigate, navTitle, navIcon = "dashboard", start, search, actions, navFooter, banner, aside, children }: Props) {
   const t = useMessages();
   const root = useRef<HTMLDivElement>(null);
   const [drawer, setDrawer] = useState(false);
@@ -115,6 +119,8 @@ export function AppShell({ name, nav = [], sections, path, navigate, navTitle, n
   return (
     <div ref={root} onClick={open} className="contents [&_main>*]:transition-opacity [&_main>*]:duration-200 [&_main>*]:motion-reduce:transition-none [&_main>*]:starting:opacity-0">
       <ConsoleLayout
+        banner={banner}
+        aside={aside}
         header={(toggle) => (
           <TopBar
             brand={name}

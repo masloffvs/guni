@@ -26,3 +26,5 @@ export * from "./Pagination";
 export * from "./SortHeader";
 export * from "./SelectField";
 export * from "./InlineField";
+export * from "./ResizeHandle";
+export * from "./DocList";
